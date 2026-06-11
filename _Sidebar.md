@@ -1,6 +1,7 @@
 - [Home](Home)
 - [Installation](Installation)
 - [Architecture](Architecture)
+  - [Code Editors](Code-Editors)
 - [Hardware Fixes](Hardware)
 - [External GPU](EGPU)
 - [Cyber Security](CyberSecurity)
@@ -8,3 +9,4 @@
   - [Binary Ninja](Binary-Ninja)
 - [Kernel Optimizations](Kernel)
 - [Gaming](Gaming)
+- [Zen Browser](Zen-Browser)
