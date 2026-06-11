@@ -1,0 +1,3 @@
+- [Home](Home)
+- [Installation](Installation)
+- [Architecture](Architecture)
