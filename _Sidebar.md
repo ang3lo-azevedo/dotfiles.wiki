@@ -4,5 +4,7 @@
 - [Hardware Fixes](Hardware)
 - [External GPU](EGPU)
 - [Cyber Security](CyberSecurity)
+  - [IDA Pro](IDA-Pro)
+  - [Binary Ninja](Binary-Ninja)
 - [Kernel Optimizations](Kernel)
 - [Gaming](Gaming)
