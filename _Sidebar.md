@@ -1,3 +1,8 @@
 - [Home](Home)
 - [Installation](Installation)
 - [Architecture](Architecture)
+- [Hardware Fixes](Hardware)
+- [External GPU](EGPU)
+- [Cyber Security](CyberSecurity)
+- [Kernel Optimizations](Kernel)
+- [Gaming](Gaming)
