@@ -1,6 +1,7 @@
 - [Home](Home)
 - [Installation](Installation)
 - [Architecture](Architecture)
+- [Package Management](Package-Management)
   - [Code Editors](Code-Editors)
 - [Hardware Fixes](Hardware)
 - [External GPU](EGPU)
