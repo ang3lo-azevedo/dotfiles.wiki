@@ -13,11 +13,17 @@ To maintain the custom packages automatically, this repository heavily relies on
 - **How it Works:** Running `nvfetcher` reads the configuration, fetches the latest upstream versions (commits, releases, tags), and generates `_sources/generated.nix` and `_sources/generated.json`.
 - **Usage:** In the derivation (`default.nix`), the package consumes the updated source using `pkgs.callPackage ../_sources/generated.nix {}`.
 
-To update all custom packages to their latest upstream versions automatically:
-```bash
-cd pkgs
-nix run nixpkgs#nvfetcher
-```
+#### Authentication & Rate Limits
+Because `nvfetcher` constantly hits the GitHub API to check for new releases, it is highly prone to being rate-limited.
+To prevent this, an encrypted GitHub personal access token is stored using `agenix` (`nix_access_tokens.age`). 
+
+> [!IMPORTANT]
+> The `nix_access_tokens` secret is assigned to `userSecretConfig` to ensure the standard desktop user has read access. Without this, running `nvfetcher` as a normal user will fail with `403 Forbidden` GitHub errors.
+
+#### Updating Packages
+To pull the newest sources and automatically build/apply them to your system, use the custom `zsh` aliases:
+*   `update`: Wrapper around `nvfetcher` that automatically points to the `pkgs/nvfetcher.toml` and authenticates using your agenix keyfile (`KEYFILE_PATH=/run/agenix/nix_access_tokens`).
+*   `upgrade`: Runs `update` and immediately chains it into `rebuild`, meaning it pulls new sources and redeploys the system in a single command.
 
 #### Exceptions
 Some packages are intentionally left out of the `nvfetcher` automation:

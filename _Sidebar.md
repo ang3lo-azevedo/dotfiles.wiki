@@ -1,6 +1,7 @@
 - [Home](Home)
 - [Installation](Installation)
 - [Architecture](Architecture)
+- [Backups](Backups)
 - [Package Management](Package-Management)
   - [Code Editors](Code-Editors)
 - [Hardware Fixes](Hardware)
