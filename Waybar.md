@@ -26,4 +26,4 @@ The native `clock` module does not sync with external calendars. Instead, there 
 3. A custom script `~/.config/waybar/scripts/waybar-khal.sh` parses today's and tomorrow's events from `khal` into a JSON format that Waybar displays as a tooltip.
 4. Clicking the calendar module in Waybar automatically opens `khal interactive` in a `ghostty` terminal.
 
-Make sure your Nextcloud app password is placed in `~/.config/nextcloud_pass` for `vdirsyncer` to authenticate successfully.
+Make sure your Nextcloud app password is placed in `~/.config/nextcloud_caldav` for `vdirsyncer` to authenticate successfully.
