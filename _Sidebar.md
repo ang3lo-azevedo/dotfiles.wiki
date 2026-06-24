@@ -12,3 +12,4 @@
 - [Kernel Optimizations](Kernel)
 - [Gaming](Gaming)
 - [Zen Browser](Zen-Browser)
+- [Waybar](Waybar)
