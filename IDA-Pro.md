@@ -10,4 +10,4 @@ This overlay allows you to declaratively configure and install your licensed cop
 
 ### Features
 - **Automated Fetching:** It can handle downloading the installer (if hosted privately) or wrapping a local installation.
-- **Dependency Management:** It ensures that all necessary dependencies—like Python 3, PyQt5, and Hex-Rays decompilers—are properly linked and available in the NixOS environment, avoiding the common "missing shared library" errors on Linux.
+- **Dependency Management:** It ensures that all necessary dependencies, like Python 3, PyQt5, and Hex-Rays decompilers, are properly linked and available in the NixOS environment, avoiding the common "missing shared library" errors on Linux.
