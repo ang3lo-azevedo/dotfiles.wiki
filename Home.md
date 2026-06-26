@@ -87,6 +87,7 @@ Packages defined locally in `pkgs/`, not available in nixpkgs:
 - `dnspy`
 - `ese-database-view`
 - `evolve`
+- `ffmpeg-encoder-plugin-resolve`
 - `libesedb`
 - `libfsntfs`
 - `nuvio-desktop`
@@ -107,6 +108,7 @@ Packages defined locally in `pkgs/`, not available in nixpkgs:
 - `dnspy` 6.6.0
 - `ese-database-view` 1.79
 - `evolve` v1.6
+- `ffmpeg-encoder-plugin-resolve` 1.3.3
 - `ida-chat-plugin` 883f9b3550725d81eed80c25dd28c75b320f22c7
 - `libesedb` 7b35fcc8621de83ea0e5b9d4a503fda87ec02114
 - `libfsntfs` ff95361c7812ee43bb6503fdd6d0c4b7958db3b9
