@@ -138,7 +138,6 @@ Nixpkgs overlays live in `overlays/` and are applied per-host in `flake.nix`.
 
 ### display-manager
 **Enabled services / programs:**
-- `gnome-keyring`
 - `niri`
 
 ### gaming
