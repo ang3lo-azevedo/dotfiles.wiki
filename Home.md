@@ -90,6 +90,7 @@ Packages defined locally in `pkgs/`, not available in nixpkgs:
 - `ffmpeg-encoder-plugin-resolve`
 - `libesedb`
 - `libfsntfs`
+- `monkeylauncher`
 - `nuvio-desktop`
 - `registry-spy`
 - `rem`
@@ -112,6 +113,7 @@ Packages defined locally in `pkgs/`, not available in nixpkgs:
 - `ida-chat-plugin` 883f9b3550725d81eed80c25dd28c75b320f22c7
 - `libesedb` 7b35fcc8621de83ea0e5b9d4a503fda87ec02114
 - `libfsntfs` ff95361c7812ee43bb6503fdd6d0c4b7958db3b9
+- `monkeylauncher` 0.2
 - `registry-spy` v1.1.0
 - `rem` 1.4.0
 - `reverser_ai` 1d572da70479ea822875b9350135d7e3402f5557
