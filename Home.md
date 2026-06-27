@@ -162,7 +162,6 @@ Nixpkgs overlays live in `overlays/` and are applied per-host in `flake.nix`.
 ### utilities
 **Enabled services / programs:**
 - `gnome-keyring`
-- `kdeconnect`
 - `vdirsyncer`
 
 ### window-manager
