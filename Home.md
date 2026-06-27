@@ -188,6 +188,7 @@ Reusable hardware modules live in `modules/hardware/` and are imported by host c
 
 - `modules/hardware/amdgpu.nix`
 - `modules/hardware/bluetooth.nix`
+- `modules/hardware/intelgpu.nix`
 - `modules/hardware/thunderbolt.nix`
 
 ### `samsung-galaxy-book`
