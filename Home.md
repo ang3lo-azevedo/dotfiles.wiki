@@ -198,6 +198,7 @@ Reusable hardware modules live in `modules/hardware/` and are imported by host c
 ### `samsung-galaxy-book`
 - `modules/hardware/samsung-galaxy-book/audio.nix`
 - `modules/hardware/samsung-galaxy-book/default.nix`
+- `modules/hardware/samsung-galaxy-book/display-brightness.nix`
 - `modules/hardware/samsung-galaxy-book/egpu-brightness.nix`
 - `modules/hardware/samsung-galaxy-book/fingerprint.nix`
 - `modules/hardware/samsung-galaxy-book/fn-keys/default.nix`
