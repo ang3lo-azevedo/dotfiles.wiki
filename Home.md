@@ -89,6 +89,7 @@ Packages defined locally in `pkgs/`, not available in nixpkgs:
 - `ese-database-view`
 - `evolve`
 - `ffmpeg-encoder-plugin-resolve`
+- `ist-fenix-auto-enroller`
 - `libesedb`
 - `libfsntfs`
 - `linoffice`
@@ -118,7 +119,7 @@ Packages defined locally in `pkgs/`, not available in nixpkgs:
 - `libfsntfs` ff95361c7812ee43bb6503fdd6d0c4b7958db3b9
 - `linoffice` v2.2.8
 - `monkeylauncher` 0.2
-- `nordvpn` 5.1.0
+- `nordvpn` 5.2.0
 - `registry-spy` v1.1.0
 - `rem` 1.4.0
 - `reverser_ai` 1d572da70479ea822875b9350135d7e3402f5557
