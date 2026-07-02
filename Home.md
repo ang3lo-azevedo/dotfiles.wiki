@@ -146,6 +146,10 @@ Nixpkgs overlays live in `overlays/` and are applied per-host in `flake.nix`.
 **Enabled services / programs:**
 - `gamemode`
 
+### services
+**Enabled services / programs:**
+- `mullvad-vpn`
+
 ### utilities
 **Enabled services / programs:**
 - `gvfs`
