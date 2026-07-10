@@ -108,7 +108,7 @@ Packages defined locally in `pkgs/`, not available in nixpkgs:
 - `volatility-toolkit`
 
 **nvfetcher-tracked sources:**
-- `angr-management` v9.2.222
+- `angr-management` v9.2.223
 - `apk-mitm` v1.3.0
 - `archi` 5.9.0
 - `ctfd-parser` 1.1
@@ -137,6 +137,7 @@ Packages defined locally in `pkgs/`, not available in nixpkgs:
 
 Nixpkgs overlays live in `overlays/` and are applied per-host in `flake.nix`.
 
+- `overlays/firefox-addons.nix`, firefox-addons overlay
 - `overlays/python-packages.nix`, TODO: Remove when nixpkgs adds rust/cargo to angr's build dependencies upstream
 
 ## System Modules
