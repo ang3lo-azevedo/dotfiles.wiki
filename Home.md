@@ -6,7 +6,7 @@ Personal NixOS configuration for `pc-angelo` (desktop / Samsung Galaxy Book lapt
 ## Flake Inputs
 | Input | Purpose |
 |---|---|
-| `nixpkgs` | nixos-unstable — primary package set |
+| `nixpkgs` | nixos-unstable, primary package set |
 | `home-manager` | User environment management |
 | `agenix` | Secret management (age-encrypted secrets) |
 | `disko` | Declarative disk partitioning |
@@ -31,7 +31,7 @@ Personal NixOS configuration for `pc-angelo` (desktop / Samsung Galaxy Book lapt
 | `samsung-galaxy-book-linux-fixes` | Kernel/module fixes for Samsung Galaxy Book (non-flake src) |
 | `libfprint-src` | libfprint fork with EgisTec SDCP fingerprint support (non-flake src) |
 | `firefox-addons` | Firefox add-on packages for Home Manager |
-| `berberman` | berberman's flakes — provides apple-color-emoji |
+| `berberman` | berberman's flakes, provides apple-color-emoji |
 | `nirinit` | nirinit Niri window manager init helper |
 | `niri-main` | niri main branch, patched with shake-to-find-cursor (PR #2797) |
 | `pear-desktop` | Pear Desktop (formerly youtube-music) electron app |
@@ -42,9 +42,9 @@ Personal NixOS configuration for `pc-angelo` (desktop / Samsung Galaxy Book lapt
 | `photogimp` | PhotoGIMP assets and config (non-flake src) |
 | `ist-fenix-auto-enroller` | IST Fénix course enrollment automation tool |
 | `steam-config-nix` | Steam launch options and compatibility tool management |
-| `glaumar_repo` | glaumar's NUR — provides QRookie |
+| `glaumar_repo` | glaumar's NUR, provides QRookie |
 | `stremio-enhanced` | Enhanced Stremio desktop client source (non-flake src) |
-| `custom-packages` | Custom package flake — provides Playtorrio v2 |
+| `custom-packages` | Custom package flake, provides Playtorrio v2 |
 | `nix-vscode-extensions` | VS Code / Cursor extension packages |
 
 ## Flake Helpers
@@ -66,7 +66,7 @@ Current outputs: `nixosConfigurations.pc-angelo`, `nixosConfigurations.server-an
 ## Hosts
 
 ### `pc-angelo-win`
-- _Windows host managed via Ansible (bootstrap.ps1 + playbook.yml) — no NixOS configuration._
+- _Windows host managed via Ansible (bootstrap.ps1 + playbook.yml), no NixOS configuration._
 
 ### `pc-angelo`
 - Configuration: `hosts/pc-angelo/configuration.nix`
@@ -137,7 +137,7 @@ Packages defined locally in `pkgs/`, not available in nixpkgs:
 
 Nixpkgs overlays live in `overlays/` and are applied per-host in `flake.nix`.
 
-- `overlays/python-packages.nix` — TODO: Remove when nixpkgs adds rust/cargo to angr's build dependencies upstream
+- `overlays/python-packages.nix`, TODO: Remove when nixpkgs adds rust/cargo to angr's build dependencies upstream
 
 ## System Modules
 
@@ -218,4 +218,4 @@ Reusable hardware modules live in `modules/hardware/` and are imported by host c
   - `fprintd`
 
 ---
-_Generated automatically by `scripts/generate-wiki.sh` — do not edit manually._
+_Generated automatically by `scripts/generate-wiki.sh`, do not edit manually._
