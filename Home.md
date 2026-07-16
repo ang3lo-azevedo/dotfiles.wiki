@@ -84,6 +84,7 @@ Packages defined locally in `pkgs/`, not available in nixpkgs:
 - `angr-management`
 - `apk-mitm`
 - `archi`
+- `autodesk-fusion`
 - `ctfd-parser`
 - `cursor-id-modifier`
 - `dnspy`
@@ -98,6 +99,7 @@ Packages defined locally in `pkgs/`, not available in nixpkgs:
 - `monkeylauncher`
 - `nordvpn`
 - `nuvio-desktop`
+- `proton-linuwux`
 - `registry-spy`
 - `rem`
 - `scrollmpris`
@@ -108,7 +110,7 @@ Packages defined locally in `pkgs/`, not available in nixpkgs:
 - `volatility-toolkit`
 
 **nvfetcher-tracked sources:**
-- `angr-management` v9.2.223
+- `angr-management` v9.3.0
 - `apk-mitm` v1.3.0
 - `archi` 5.9.0
 - `ctfd-parser` 1.1
@@ -116,7 +118,7 @@ Packages defined locally in `pkgs/`, not available in nixpkgs:
 - `ese-database-view` 1.79
 - `evolve` v1.6
 - `ffmpeg-encoder-plugin-resolve` 1.3.3
-- `harbor` 0.9.20
+- `harbor` 0.9.21
 - `ida-chat-plugin` 883f9b3550725d81eed80c25dd28c75b320f22c7
 - `libesedb` cf49b6d420d4a44dcd6355bc0d6b36f9f580f350
 - `libfsntfs` ff95361c7812ee43bb6503fdd6d0c4b7958db3b9
