@@ -93,6 +93,7 @@ Packages defined locally in `pkgs/`, not available in nixpkgs:
 - `ffmpeg-encoder-plugin-resolve`
 - `harbor`
 - `ist-fenix-auto-enroller`
+- `jackify`
 - `libesedb`
 - `libfsntfs`
 - `linoffice`
@@ -105,6 +106,7 @@ Packages defined locally in `pkgs/`, not available in nixpkgs:
 - `scrollmpris`
 - `sidr`
 - `sstv`
+- `steamidra`
 - `stremio-enhanced`
 - `trakt-scrobbler`
 - `volatility-toolkit`
@@ -120,6 +122,7 @@ Packages defined locally in `pkgs/`, not available in nixpkgs:
 - `ffmpeg-encoder-plugin-resolve` 1.3.3
 - `harbor` 0.9.21
 - `ida-chat-plugin` 883f9b3550725d81eed80c25dd28c75b320f22c7
+- `jackify` 0.7.1.1
 - `libesedb` cf49b6d420d4a44dcd6355bc0d6b36f9f580f350
 - `libfsntfs` ff95361c7812ee43bb6503fdd6d0c4b7958db3b9
 - `linoffice` v2.2.8
@@ -131,6 +134,7 @@ Packages defined locally in `pkgs/`, not available in nixpkgs:
 - `scrollmpris` 6f6261cb0ca405e5c1c53747e455f049dc95e867
 - `sidr` v0.9.2
 - `sstv` 3e556eee8ad4c4425799cb652bac26ee58f8e113
+- `steamidra` v6.4.1
 - `stremio-enhanced` 1.2.0
 - `trakt-scrobbler` v1.9.0b1
 - `volatility-toolkit` v2.1.1
