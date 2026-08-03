@@ -81,10 +81,12 @@ Current outputs: `nixosConfigurations.pc-angelo`, `nixosConfigurations.server-an
 
 Packages defined locally in `pkgs/`, not available in nixpkgs:
 
+- `analyzeMFT`
 - `angr-management`
 - `apk-mitm`
 - `archi`
 - `autodesk-fusion`
+- `betterbird`
 - `ctfd-parser`
 - `cursor-id-modifier`
 - `dnspy`
@@ -105,6 +107,7 @@ Packages defined locally in `pkgs/`, not available in nixpkgs:
 - `rem`
 - `scrollmpris`
 - `sidr`
+- `so-crates`
 - `sstv`
 - `steamidra`
 - `stremio-enhanced`
@@ -122,7 +125,7 @@ Packages defined locally in `pkgs/`, not available in nixpkgs:
 - `ffmpeg-encoder-plugin-resolve` 1.3.3
 - `harbor` 0.9.21
 - `ida-chat-plugin` 883f9b3550725d81eed80c25dd28c75b320f22c7
-- `jackify` 0.7.1.1
+- `jackify` 0.7.2
 - `libesedb` cf49b6d420d4a44dcd6355bc0d6b36f9f580f350
 - `libfsntfs` ff95361c7812ee43bb6503fdd6d0c4b7958db3b9
 - `linoffice` v2.2.8
@@ -144,7 +147,7 @@ Packages defined locally in `pkgs/`, not available in nixpkgs:
 Nixpkgs overlays live in `overlays/` and are applied per-host in `flake.nix`.
 
 - `overlays/firefox-addons.nix`, firefox-addons overlay
-- `overlays/python-packages.nix`, TODO: Remove when nixpkgs adds rust/cargo to angr's build dependencies upstream
+- `overlays/python-packages.nix`, pycparser 3.00 made CLexer.filename a read-only property; angr's sim_type.py
 
 ## System Modules
 
