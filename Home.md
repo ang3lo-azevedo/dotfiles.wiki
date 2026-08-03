@@ -115,7 +115,8 @@ Packages defined locally in `pkgs/`, not available in nixpkgs:
 - `volatility-toolkit`
 
 **nvfetcher-tracked sources:**
-- `angr-management` v9.3.0
+- `analyzeMFT` v3.1.1.0
+- `angr-management` v9.3.1
 - `apk-mitm` v1.3.0
 - `archi` 5.9.0
 - `ctfd-parser` 1.1
@@ -125,9 +126,9 @@ Packages defined locally in `pkgs/`, not available in nixpkgs:
 - `ffmpeg-encoder-plugin-resolve` 1.3.3
 - `harbor` 0.9.21
 - `ida-chat-plugin` 883f9b3550725d81eed80c25dd28c75b320f22c7
-- `jackify` 0.7.2
+- `jackify` 0.7.2.1
 - `libesedb` cf49b6d420d4a44dcd6355bc0d6b36f9f580f350
-- `libfsntfs` ff95361c7812ee43bb6503fdd6d0c4b7958db3b9
+- `libfsntfs` 2eccb7a4356e919d50bb7f8956a683131141f0d3
 - `linoffice` v2.2.8
 - `monkeylauncher` 0.2
 - `nordvpn` 5.2.0
@@ -137,7 +138,7 @@ Packages defined locally in `pkgs/`, not available in nixpkgs:
 - `scrollmpris` 6f6261cb0ca405e5c1c53747e455f049dc95e867
 - `sidr` v0.9.2
 - `sstv` 3e556eee8ad4c4425799cb652bac26ee58f8e113
-- `steamidra` v6.4.1
+- `steamidra` v6.5.9
 - `stremio-enhanced` 1.2.0
 - `trakt-scrobbler` v1.9.0b1
 - `volatility-toolkit` v2.1.1
