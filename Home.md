@@ -132,7 +132,7 @@ Packages defined locally in `pkgs/`, not available in nixpkgs:
 - `jackify` 0.7.2.2
 - `libesedb` cf49b6d420d4a44dcd6355bc0d6b36f9f580f350
 - `libfsntfs` 2eccb7a4356e919d50bb7f8956a683131141f0d3
-- `linoffice` v2.2.8
+- `linoffice` v2.2.9
 - `monkeylauncher` 0.2
 - `nordvpn` 5.3.0
 - `nuvio` 0.3.4
@@ -143,7 +143,7 @@ Packages defined locally in `pkgs/`, not available in nixpkgs:
 - `scrollmpris` 6f6261cb0ca405e5c1c53747e455f049dc95e867
 - `sidr` v0.9.2
 - `sstv` 3e556eee8ad4c4425799cb652bac26ee58f8e113
-- `steamidra` v6.6.4
+- `steamidra` v6.6.5
 - `stremio-enhanced` 1.2.0
 - `trakt-scrobbler` v1.9.0b1
 - `volatility-toolkit` v2.1.1
