@@ -94,6 +94,7 @@ Packages defined locally in `pkgs/`, not available in nixpkgs:
 - `evolve`
 - `ffmpeg-encoder-plugin-resolve`
 - `harbor`
+- `hayabusa`
 - `ist-fenix-auto-enroller`
 - `jackify`
 - `libesedb`
@@ -101,7 +102,8 @@ Packages defined locally in `pkgs/`, not available in nixpkgs:
 - `linoffice`
 - `monkeylauncher`
 - `nordvpn`
-- `nuvio-desktop`
+- `nuvio`
+- `onlinefix-linux`
 - `proton-linuwux`
 - `registry-spy`
 - `rem`
@@ -116,29 +118,32 @@ Packages defined locally in `pkgs/`, not available in nixpkgs:
 
 **nvfetcher-tracked sources:**
 - `analyzeMFT` v3.1.1.0
-- `angr-management` v9.3.1
+- `angr-management` v9.3.2
 - `apk-mitm` v1.3.0
 - `archi` 5.9.0
 - `ctfd-parser` 1.1
 - `dnspy` 6.6.0
 - `ese-database-view` 1.79
 - `evolve` v1.6
-- `ffmpeg-encoder-plugin-resolve` 1.3.3
+- `ffmpeg-encoder-plugin-resolve` 1.4.0
 - `harbor` 0.9.21
+- `hayabusa` 4.0.0
 - `ida-chat-plugin` 883f9b3550725d81eed80c25dd28c75b320f22c7
-- `jackify` 0.7.2.1
+- `jackify` 0.7.2.2
 - `libesedb` cf49b6d420d4a44dcd6355bc0d6b36f9f580f350
 - `libfsntfs` 2eccb7a4356e919d50bb7f8956a683131141f0d3
 - `linoffice` v2.2.8
 - `monkeylauncher` 0.2
-- `nordvpn` 5.2.0
+- `nordvpn` 5.3.0
+- `nuvio` 0.3.4
+- `onlinefix-linux` 2.7.1
 - `registry-spy` v1.1.0
 - `rem` 1.4.0
 - `reverser_ai` 1d572da70479ea822875b9350135d7e3402f5557
 - `scrollmpris` 6f6261cb0ca405e5c1c53747e455f049dc95e867
 - `sidr` v0.9.2
 - `sstv` 3e556eee8ad4c4425799cb652bac26ee58f8e113
-- `steamidra` v6.5.9
+- `steamidra` v6.6.4
 - `stremio-enhanced` 1.2.0
 - `trakt-scrobbler` v1.9.0b1
 - `volatility-toolkit` v2.1.1
@@ -147,8 +152,9 @@ Packages defined locally in `pkgs/`, not available in nixpkgs:
 
 Nixpkgs overlays live in `overlays/` and are applied per-host in `flake.nix`.
 
+- `overlays/angr.nix`, angr overlay
 - `overlays/firefox-addons.nix`, firefox-addons overlay
-- `overlays/python-packages.nix`, pycparser 3.00 made CLexer.filename a read-only property; angr's sim_type.py
+- `overlays/python-packages.nix`, Import our complex angr packaging fixes (commented out due to missing pyxdia in nixpkgs)
 
 ## System Modules
 
@@ -205,6 +211,10 @@ Nixpkgs overlays live in `overlays/` and are applied per-host in `flake.nix`.
 
 **Packages:**
 - `prismlauncher`
+
+### dev
+**Enabled services / programs:**
+- `uv`
 
 ## Hardware Modules
 
