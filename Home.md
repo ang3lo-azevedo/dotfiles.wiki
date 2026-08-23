@@ -87,6 +87,8 @@ Packages defined locally in `pkgs/`, not available in nixpkgs:
 - `archi`
 - `autodesk-fusion`
 - `betterbird`
+- `chainsaw-rules`
+- `ciphey`
 - `ctfd-parser`
 - `cursor-id-modifier`
 - `dnspy`
@@ -107,18 +109,21 @@ Packages defined locally in `pkgs/`, not available in nixpkgs:
 - `proton-linuwux`
 - `registry-spy`
 - `rem`
+- `rsactftool`
 - `scrollmpris`
 - `sidr`
 - `so-crates`
 - `sstv`
 - `steamidra`
 - `stremio-enhanced`
+- `sysmontools`
+- `tplmap`
 - `trakt-scrobbler`
 - `volatility-toolkit`
 
 **nvfetcher-tracked sources:**
 - `analyzeMFT` v3.1.1.0
-- `angr-management` v9.3.2
+- `angr-management` v9.3.3
 - `apk-mitm` v1.3.0
 - `archi` 5.9.0
 - `ctfd-parser` 1.1
@@ -132,18 +137,18 @@ Packages defined locally in `pkgs/`, not available in nixpkgs:
 - `jackify` 0.7.2.2
 - `libesedb` cf49b6d420d4a44dcd6355bc0d6b36f9f580f350
 - `libfsntfs` 2eccb7a4356e919d50bb7f8956a683131141f0d3
-- `linoffice` v2.2.9
+- `linoffice` v2.2.10
 - `monkeylauncher` 0.2
 - `nordvpn` 5.3.0
-- `nuvio` 0.3.4
+- `nuvio` 0.3.6
 - `onlinefix-linux` 2.7.1
 - `registry-spy` v1.1.0
 - `rem` 1.4.0
 - `reverser_ai` 1d572da70479ea822875b9350135d7e3402f5557
-- `scrollmpris` 6f6261cb0ca405e5c1c53747e455f049dc95e867
+- `scrollmpris` 27c0014a4bb6a74acc22879cc55b219681d87c1a
 - `sidr` v0.9.2
 - `sstv` 3e556eee8ad4c4425799cb652bac26ee58f8e113
-- `steamidra` v6.6.5
+- `steamidra` v6.6.6
 - `stremio-enhanced` 1.2.0
 - `trakt-scrobbler` v1.9.0b1
 - `volatility-toolkit` v2.1.1
