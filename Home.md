@@ -140,7 +140,7 @@ Packages defined locally in `pkgs/`, not available in nixpkgs:
 - `linoffice` v2.2.10
 - `monkeylauncher` 0.2
 - `nordvpn` 5.3.0
-- `nuvio` 0.3.6
+- `nuvio` 0.3.6.1
 - `onlinefix-linux` 2.7.1
 - `registry-spy` v1.1.0
 - `rem` 1.4.0
