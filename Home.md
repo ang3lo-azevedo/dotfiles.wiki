@@ -81,77 +81,13 @@ Current outputs: `nixosConfigurations.pc-angelo`, `nixosConfigurations.server-an
 
 Packages defined locally in `pkgs/`, not available in nixpkgs:
 
-- `analyzeMFT`
+- `ang3lo-nur`
 - `angr-management`
-- `apk-mitm`
-- `archi`
 - `autodesk-fusion`
-- `betterbird`
-- `chainsaw-rules`
-- `ciphey`
-- `ctfd-parser`
-- `cursor-id-modifier`
-- `dnspy`
-- `ese-database-view`
-- `evolve`
-- `ffmpeg-encoder-plugin-resolve`
-- `harbor`
-- `hayabusa`
 - `ist-fenix-auto-enroller`
-- `jackify`
-- `libesedb`
-- `libfsntfs`
-- `linoffice`
-- `monkeylauncher`
-- `nordvpn`
-- `nuvio`
-- `onlinefix-linux`
-- `proton-linuwux`
-- `registry-spy`
-- `rem`
-- `rsactftool`
-- `scrollmpris`
-- `sidr`
-- `so-crates`
-- `sstv`
-- `steamidra`
-- `stremio-enhanced`
-- `sysmontools`
-- `tplmap`
-- `trakt-scrobbler`
-- `volatility-toolkit`
 
 **nvfetcher-tracked sources:**
-- `analyzeMFT` v3.1.1.0
 - `angr-management` v9.3.3
-- `apk-mitm` v1.3.0
-- `archi` 5.9.0
-- `ctfd-parser` 1.1
-- `dnspy` 6.6.0
-- `ese-database-view` 1.79
-- `evolve` v1.6
-- `ffmpeg-encoder-plugin-resolve` 1.4.0
-- `harbor` 0.9.21
-- `hayabusa` 4.0.0
-- `ida-chat-plugin` 883f9b3550725d81eed80c25dd28c75b320f22c7
-- `jackify` 0.7.2.2
-- `libesedb` cf49b6d420d4a44dcd6355bc0d6b36f9f580f350
-- `libfsntfs` 2eccb7a4356e919d50bb7f8956a683131141f0d3
-- `linoffice` v2.2.10
-- `monkeylauncher` 0.2
-- `nordvpn` 5.3.0
-- `nuvio` 0.3.6.1
-- `onlinefix-linux` 2.7.1
-- `registry-spy` v1.1.0
-- `rem` 1.4.0
-- `reverser_ai` 1d572da70479ea822875b9350135d7e3402f5557
-- `scrollmpris` 27c0014a4bb6a74acc22879cc55b219681d87c1a
-- `sidr` v0.9.2
-- `sstv` 3e556eee8ad4c4425799cb652bac26ee58f8e113
-- `steamidra` v6.6.6
-- `stremio-enhanced` 1.2.0
-- `trakt-scrobbler` v1.9.0b1
-- `volatility-toolkit` v2.1.1
 
 ## Overlays
 
