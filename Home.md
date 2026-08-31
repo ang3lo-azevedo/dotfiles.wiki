@@ -73,9 +73,9 @@ Current outputs: `nixosConfigurations.pc-angelo`, `nixosConfigurations.server-an
 - Disk layout: `hosts/pc-angelo/disko.nix`
 - Hardware profile: `hosts/pc-angelo/hardware/galaxybook5`
 
-### `server-angelo`
-- Configuration: `hosts/server-angelo/configuration.nix`
-- Services: Proxmox VE, AdGuard Home, Vaultwarden, Redis, Minecraft Server, Docker Compose stacks
+### `proxmox-vm`
+- Configuration: `hosts/proxmox-vm/configuration.nix`
+- Hardware: `hosts/proxmox-vm/hardware-configuration.nix`
 
 ## Custom Packages
 
@@ -127,6 +127,7 @@ Nixpkgs overlays live in `overlays/` and are applied per-host in `flake.nix`.
 - `virtiofsd`
 
 ### Core
+- `fstrim`
 - `openssh`
 - `nix-ld`
 
@@ -171,9 +172,11 @@ Reusable hardware modules live in `modules/hardware/` and are imported by host c
 - `modules/hardware/samsung-galaxy-book/default.nix`
 - `modules/hardware/samsung-galaxy-book/display-brightness.nix`
 - `modules/hardware/samsung-galaxy-book/egpu-brightness.nix`
+- `modules/hardware/samsung-galaxy-book/egpu-disconnect.nix`
 - `modules/hardware/samsung-galaxy-book/fingerprint.nix`
 - `modules/hardware/samsung-galaxy-book/fn-keys/default.nix`
 - `modules/hardware/samsung-galaxy-book/fn-keys/keyd.nix`
+- `modules/hardware/samsung-galaxy-book/usbc-video-fix.nix`
 - `modules/hardware/samsung-galaxy-book/webcam.nix`
 
   **Enabled services / programs:**
