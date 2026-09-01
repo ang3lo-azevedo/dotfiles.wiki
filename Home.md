@@ -82,12 +82,7 @@ Current outputs: `nixosConfigurations.pc-angelo`, `nixosConfigurations.server-an
 Packages defined locally in `pkgs/`, not available in nixpkgs:
 
 - `ang3lo-nur`
-- `angr-management`
-- `autodesk-fusion`
-- `ist-fenix-auto-enroller`
-
-**nvfetcher-tracked sources:**
-- `angr-management` v9.3.3
+- `th3m1ghtyduck-nur`
 
 ## Overlays
 
