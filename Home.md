@@ -82,6 +82,7 @@ Current outputs: `nixosConfigurations.pc-angelo`, `nixosConfigurations.server-an
 Packages defined locally in `pkgs/`, not available in nixpkgs:
 
 - `ang3lo-nur`
+- `samsung-galaxy-book-linux-fixes`
 - `th3m1ghtyduck-nur`
 
 ## Overlays
@@ -171,12 +172,13 @@ Reusable hardware modules live in `modules/hardware/` and are imported by host c
 - `modules/hardware/samsung-galaxy-book/fingerprint.nix`
 - `modules/hardware/samsung-galaxy-book/fn-keys/default.nix`
 - `modules/hardware/samsung-galaxy-book/fn-keys/keyd.nix`
-- `modules/hardware/samsung-galaxy-book/irlume.nix`
+- `modules/hardware/samsung-galaxy-book/gaze.nix`
 - `modules/hardware/samsung-galaxy-book/usbc-video-fix.nix`
 - `modules/hardware/samsung-galaxy-book/webcam.nix`
 
   **Enabled services / programs:**
   - `fprintd`
+  - `gaze`
 
 ---
 _Generated automatically by `scripts/generate-wiki.sh`, do not edit manually._
