@@ -24,6 +24,7 @@ Personal NixOS configuration for `pc-angelo` (desktop / Samsung Galaxy Book lapt
 | `binaryninja` | Binary Ninja packaging |
 | `proxmox-nixos` | Proxmox VE NixOS modules and overlay |
 | `dmatools` | MemProcFS / DMA tooling |
+| `zapfast` | Fast native WhatsApp client |
 | `pre-commit-hooks` | Nix-managed pre-commit hooks |
 | `xddxdd-nur` | bambu-studio-bin and other NUR packages |
 | `nixpkgs-xr` | OpenXR / VR packages for NixOS |
@@ -87,7 +88,9 @@ Packages defined locally in `pkgs/`, not available in nixpkgs:
 
 ## Overlays
 
-Nixpkgs overlays live in `overlays/` and are applied per-host in `flake.nix`.
+Nixpkgs overlays live in `overlays/` and are applied through the shared
+`sharedOverlays` list in `flake.nix`, which feeds both the NixOS package set and
+the standalone Home Manager configuration.
 
 - `overlays/angr.nix`, angr overlay
 - `overlays/firefox-addons.nix`, firefox-addons overlay
@@ -160,6 +163,7 @@ Reusable hardware modules live in `modules/hardware/` and are imported by host c
 
 - `modules/hardware/amdgpu.nix`
 - `modules/hardware/bluetooth.nix`
+- `modules/hardware/fwupd.nix`
 - `modules/hardware/intelgpu.nix`
 - `modules/hardware/thunderbolt.nix`
 
