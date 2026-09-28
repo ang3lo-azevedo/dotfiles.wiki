@@ -25,6 +25,7 @@ Personal NixOS configuration for `pc-angelo` (desktop / Samsung Galaxy Book lapt
 | `proxmox-nixos` | Proxmox VE NixOS modules and overlay |
 | `dmatools` | MemProcFS / DMA tooling |
 | `zapfast` | Fast native WhatsApp client |
+| `openlogi` | Local-first Logitech Options+ alternative (DPI, buttons, SmartShift) |
 | `pre-commit-hooks` | Nix-managed pre-commit hooks |
 | `xddxdd-nur` | bambu-studio-bin and other NUR packages |
 | `nixpkgs-xr` | OpenXR / VR packages for NixOS |
