@@ -183,7 +183,6 @@ Reusable hardware modules live in `modules/hardware/` and are imported by host c
 
   **Enabled services / programs:**
   - `fprintd`
-  - `gaze`
 
 ---
 _Generated automatically by `scripts/generate-wiki.sh`, do not edit manually._
