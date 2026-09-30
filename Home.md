@@ -271,7 +271,6 @@ the standalone Home Manager configuration.
 - `binwalk`
 - `bloodhound`
 - `bulk_extractor`
-- `burpsuite-pro`
 - `caido-cli`
 - `caido-desktop`
 - `certipy`
