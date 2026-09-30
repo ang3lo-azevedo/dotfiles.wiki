@@ -26,6 +26,7 @@ Personal NixOS configuration for `pc-angelo` (desktop / Samsung Galaxy Book lapt
 | `dmatools` | MemProcFS / DMA tooling |
 | `zapfast` | Fast native WhatsApp client |
 | `openlogi` | Local-first Logitech Options+ alternative (DPI, buttons, SmartShift) |
+| `cpak` | Rootless per-app sandbox runtime, used for the upstream Bottles build |
 | `pre-commit-hooks` | Nix-managed pre-commit hooks |
 | `xddxdd-nur` | bambu-studio-bin and other NUR packages |
 | `nixpkgs-xr` | OpenXR / VR packages for NixOS |
@@ -107,9 +108,21 @@ the standalone Home Manager configuration.
 **Enabled services / programs:**
 - `gamemode`
 
+**Packages:**
+- ``
+- `proton-ge-bin`
+- `proton-linuwux`
+
 ### services
 **Enabled services / programs:**
+- `cpak`
 - `mullvad-vpn`
+
+**Packages:**
+- ``
+- `xdg-desktop-portal-gnome`
+- `xdg-desktop-portal-gtk`
+- `xdg-desktop-portal-termfilechooser`
 
 ### utilities
 **Enabled services / programs:**
@@ -117,6 +130,20 @@ the standalone Home Manager configuration.
 - `udisks2`
 
 **Packages:**
+- ``
+- `age`
+- `age-plugin-yubikey`
+- `btop`
+- `gh`
+- `git`
+- `gparted`
+- `ntfs3g`
+- `pcsc-tools`
+- `pcsclite`
+- `ragenix`
+- `vim`
+- `wget`
+- `yubikey-manager`
 - `zsh`
 
 ### virtualization
@@ -124,7 +151,17 @@ the standalone Home Manager configuration.
 - `virt-manager`
 
 **Packages:**
+- ``
+- `dnsmasq`
+- `pciutils`
+- `podman-compose`
 - `virtiofsd`
+
+### dev
+
+**Packages:**
+- ``
+- `arduino-ide`
 
 ### Core
 - `fstrim`
@@ -137,6 +174,32 @@ the standalone Home Manager configuration.
 **Enabled services / programs:**
 - `vdirsyncer`
 
+**Packages:**
+- ``
+- `adwaita-icon-theme`
+- `betterbird`
+- `bitwarden-desktop`
+- `brightnessctl`
+- `cachix`
+- `dust`
+- `fastfetch`
+- `hyprfm`
+- `jq`
+- `libreoffice-qt`
+- `nautilus`
+- `networkmanagerapplet`
+- `nvfetcher`
+- `nwg-displays`
+- `openvpn`
+- `pre-commit`
+- `pwvucontrol`
+- `qpwgraph`
+- `restic-browser`
+- `sqlitebrowser`
+- `universal-android-debloater`
+- `wlr-randr`
+- `zapzap`
+
 ### window-manager
 **Enabled services / programs:**
 - `fuzzel`
@@ -146,17 +209,163 @@ the standalone Home Manager configuration.
 - `swaync`
 
 **Packages:**
+- ``
+- `bemoji`
+- `bzmenu`
+- `cliphist`
 - `curl`
+- `grim`
+- `iwmenu`
 - `jq`
+- `lswt`
+- `niri`
+- `playerctl`
+- `pwmenu`
+- `slurp`
+- `swaybg`
+- `wl-clipboard`
+- `wtype`
+- `xwayland-satellite`
+
+### media
+
+**Packages:**
+- ``
+- `audacity`
+- `gimp`
+- `inform7`
+- `inkscape`
+- `kdePackages.kdenlive`
+- `spotube`
+- `stremio-enhanced`
+- `stremio-linux-shell`
 
 ### gaming
 
 **Packages:**
+- ``
+- `cemu`
+- `faugus-launcher`
+- `lutris`
+- `monkeylauncher`
+- `owmods-gui`
 - `prismlauncher`
+- `protonup-qt`
+- `sidequest`
+- `steamidra`
+- `umu-launcher`
+- `xr.kaon`
+- `xr.wayvr`
+
+### cyber
+
+**Packages:**
+- ``
+- `analyzeMFT`
+- `apk-mitm`
+- `apktool`
+- `autopsy`
+- `avml`
+- `bettercap`
+- `binutils`
+- `binwalk`
+- `bloodhound`
+- `bulk_extractor`
+- `burpsuite-pro`
+- `caido-cli`
+- `caido-desktop`
+- `certipy`
+- `chainsaw`
+- `ciphey`
+- `commix`
+- `ctf-dl`
+- `ctfd-parser`
+- `dislocker`
+- `dwarf2json`
+- `elfutils`
+- `enum4linux-ng`
+- `ese-database-view`
+- `evil-winrm`
+- `evolve`
+- `evtx`
+- `exiftool`
+- `ffmpeg`
+- `ffuf`
+- `file`
+- `ghidra`
+- `gobuster`
+- `hashcat`
+- `hayabusa`
+- `ida-pro`
+- `jadx`
+- `john`
+- `libesedb`
+- `libfsntfs`
+- `libscca`
+- `metasploit`
+- `mimikatz`
+- `netexec`
+- `networkminer`
+- `nmap`
+- `nuclei`
+- `one_gadget`
+- `patchelf`
+- `pdfcrack`
+- `poppler`
+- `pwninit`
+- `python3Packages.ropper`
+- `raccoon-scanner`
+- `radare2`
+- `registry-spy`
+- `responder`
+- `rsactftool`
+- `sage`
+- `sidr`
+- `sleuthkit`
+- `so-crates`
+- `sonic-visualiser`
+- `sqlmap`
+- `sstv`
+- `steghide`
+- `sysmontools`
+- `testdisk`
+- `tplmap`
+- `trufflehog`
+- `unzip`
+- `volatility-toolkit`
+- `volatility2-bin`
+- `wordlists`
+- `zsteg`
 
 ### dev
 **Enabled services / programs:**
 - `uv`
+
+**Packages:**
+- ``
+- `android-studio`
+- `android-tools`
+- `cargo`
+- `code-cursor`
+- `jdk21`
+- `jetbrains.idea`
+- `ltex-ls`
+- `nil`
+- `nixfmt`
+- `processing`
+- `python3Packages.pip`
+- `texliveFull`
+- `tinymist`
+- `tmux`
+- `typst`
+- `unityhub`
+
+### virtualization
+
+**Packages:**
+- ``
+- `quickemu`
+- `quickgui`
 
 ## Hardware Modules
 
