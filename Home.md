@@ -112,6 +112,7 @@ the standalone Home Manager configuration.
 - ``
 - `proton-ge-bin`
 - `proton-linuwux`
+- `steamtinkerlaunch`
 
 ### services
 **Enabled services / programs:**
@@ -256,7 +257,6 @@ the standalone Home Manager configuration.
 - `sidequest`
 - `steamidra`
 - `umu-launcher`
-- `xr.kaon`
 - `xr.wayvr`
 
 ### cyber
