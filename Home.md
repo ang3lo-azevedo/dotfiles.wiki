@@ -228,6 +228,8 @@ the standalone Home Manager configuration.
 - `xwayland-satellite`
 
 ### media
+**Enabled services / programs:**
+- `obs-studio`
 
 **Packages:**
 - ``
