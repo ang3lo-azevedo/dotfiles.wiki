@@ -16,3 +16,6 @@ Settings are generated declaratively via Nix, but injected into the IDE's user d
 
 ## Per-Editor Overrides
 Individual editors seamlessly extend the shared baseline. For example, Antigravity IDE defines its own `settings.nix` and `extensions.nix` to enforce specific themes or language servers while inheriting all global tooling.
+
+## Zed
+Zed is not a VS Code fork, so it does not use the shared settings or extensions. It is configured in `zed.nix` through `programs.zed-editor`, with its theme and fonts supplied by Stylix.
