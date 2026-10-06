@@ -305,11 +305,14 @@ the standalone Home Manager configuration.
 - `gobuster`
 - `haiti`
 - `hashcat`
+- `hashid`
 - `hayabusa`
+- `httpx`
 - `ida-pro`
 - `imhex`
 - `jadx`
 - `john`
+- `katana`
 - `kerbrute`
 - `libesedb`
 - `libfsntfs`
@@ -318,6 +321,7 @@ the standalone Home Manager configuration.
 - `metasploit`
 - `mimikatz`
 - `mitm6`
+- `naabu`
 - `netexec`
 - `networkminer`
 - `nmap`
@@ -335,6 +339,7 @@ the standalone Home Manager configuration.
 - `python3Packages.ropper`
 - `raccoon-scanner`
 - `radare2`
+- `recon-ng`
 - `registry-spy`
 - `regripper`
 - `responder`
@@ -352,8 +357,10 @@ the standalone Home Manager configuration.
 - `steghide`
 - `stegseek`
 - `stegsolve`
+- `subfinder`
 - `sysmontools`
 - `testdisk`
+- `theharvester`
 - `tplmap`
 - `trufflehog`
 - `unzip`
@@ -362,6 +369,7 @@ the standalone Home Manager configuration.
 - `wafw00f`
 - `whatweb`
 - `wordlists`
+- `xsstrike`
 - `zsteg`
 
 ### dev
@@ -387,13 +395,6 @@ the standalone Home Manager configuration.
 - `tmux`
 - `typst`
 - `unityhub`
-
-### virtualization
-
-**Packages:**
-- ``
-- `quickemu`
-- `quickgui`
 
 ## Hardware Modules
 
