@@ -315,7 +315,10 @@ the standalone Home Manager configuration.
 - `katana`
 - `kerbrute`
 - `libesedb`
+- `libewf`
 - `libfsntfs`
+- `libguestfs-with-appliance`
+- `libpff`
 - `libscca`
 - `ligolo-ng`
 - `metasploit`
@@ -364,12 +367,15 @@ the standalone Home Manager configuration.
 - `tplmap`
 - `trufflehog`
 - `unzip`
+- `visidata`
 - `volatility-toolkit`
 - `volatility2-bin`
 - `wafw00f`
 - `whatweb`
 - `wordlists`
 - `xsstrike`
+- `yara`
+- `zeek`
 - `zsteg`
 
 ### dev
@@ -383,6 +389,8 @@ the standalone Home Manager configuration.
 - `android-tools`
 - `cargo`
 - `code-cursor`
+- `gnumake`
+- `go`
 - `jdk21`
 - `jetbrains.idea`
 - `ltex-ls`
