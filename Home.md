@@ -274,6 +274,7 @@ the standalone Home Manager configuration.
 - `bkcrack`
 - `bloodhound`
 - `bulk_extractor`
+- `burpsuite`
 - `caido-cli`
 - `caido-desktop`
 - `capa`
