@@ -29,6 +29,7 @@ Personal NixOS configuration for `pc-angelo` (desktop / Samsung Galaxy Book lapt
 | `xddxdd-nur` | bambu-studio-bin and other NUR packages |
 | `nixpkgs-xr` | OpenXR / VR packages for NixOS |
 | `antigravity-nix` | Google Antigravity tool packaging |
+| `nixvirt` | Declarative libvirt domains |
 | `samsung-galaxy-book-linux-fixes` | Kernel/module fixes for Samsung Galaxy Book (non-flake src) |
 | `libfprint-src` | libfprint fork with EgisTec SDCP fingerprint support (non-flake src) |
 | `firefox-addons` | Firefox add-on packages for Home Manager |
@@ -66,17 +67,19 @@ Current outputs: `nixosConfigurations.pc-angelo`, `nixosConfigurations.server-an
 
 ## Hosts
 
-### `pc-angelo-win`
-- _Windows host managed via Ansible (bootstrap.ps1 + playbook.yml), no NixOS configuration._
-
 ### `pc-angelo`
 - Configuration: `hosts/pc-angelo/configuration.nix`
 - Disk layout: `hosts/pc-angelo/disko.nix`
 - Hardware profile: `hosts/pc-angelo/hardware/galaxybook5`
 
+### `pc-angelo-win`
+- _Windows host managed via Ansible (bootstrap.ps1 + playbook.yml), no NixOS configuration._
+
 ### `proxmox-vm`
 - Configuration: `hosts/proxmox-vm/configuration.nix`
 - Hardware: `hosts/proxmox-vm/hardware-configuration.nix`
+
+### `toshiba-laptop`
 
 ## Custom Packages
 
@@ -137,8 +140,8 @@ the standalone Home Manager configuration.
 - `git`
 - `gparted`
 - `ntfs3g`
-- `pcsc-tools`
 - `pcsclite`
+- `pcsc-tools`
 - `ragenix`
 - `vim`
 - `wget`
@@ -261,25 +264,37 @@ the standalone Home Manager configuration.
 
 **Packages:**
 - ``
+- `aleapp`
 - `analyzeMFT`
 - `apk-mitm`
 - `apktool`
+- `arjun`
 - `autopsy`
 - `avml`
+- `batch-leapp`
 - `bettercap`
 - `binutils`
 - `binwalk`
+- `bkcrack`
 - `bloodhound`
 - `bulk_extractor`
+- `burpsuite`
 - `caido-cli`
 - `caido-desktop`
+- `capa`
 - `certipy`
 - `chainsaw`
+- `chisel`
 - `ciphey`
+- `cleapp`
+- `coercer`
 - `commix`
 - `ctf-dl`
 - `ctfd-parser`
+- `dalfox`
+- `detect-it-easy`
 - `dislocker`
+- `dleapp`
 - `dwarf2json`
 - `elfutils`
 - `enum4linux-ng`
@@ -288,57 +303,100 @@ the standalone Home Manager configuration.
 - `evolve`
 - `evtx`
 - `exiftool`
+- `feroxbuster`
 - `ffmpeg`
 - `ffuf`
 - `file`
+- `flask-unsign`
 - `ghidra`
+- `git-dumper`
+- `gleapp`
 - `gobuster`
+- `haiti`
 - `hashcat`
+- `hashid`
 - `hayabusa`
+- `hindsight`
+- `httpx`
 - `ida-pro`
+- `ileapp`
+- `imhex`
 - `jadx`
 - `john`
+- `katana`
+- `kerbrute`
+- `lava`
 - `libesedb`
+- `libewf`
 - `libfsntfs`
+- `libguestfs-with-appliance`
+- `libpff`
 - `libscca`
+- `ligolo-ng`
+- `lleapp`
 - `metasploit`
 - `mimikatz`
+- `mitm6`
+- `naabu`
 - `netexec`
 - `networkminer`
 - `nmap`
 - `nuclei`
 - `one_gadget`
+- `outguess`
 - `patchelf`
 - `pdfcrack`
+- `pdfid`
+- `pdf-parser`
+- `pngcheck`
 - `poppler`
+- `pspy`
 - `pwninit`
 - `python3Packages.ropper`
 - `raccoon-scanner`
 - `radare2`
+- `recon-ng`
 - `registry-spy`
+- `regripper`
 - `responder`
+- `rleapp`
 - `rsactftool`
+- `rusthound-ce`
 - `sage`
+- `scalpel`
 - `sidr`
 - `sleuthkit`
+- `smbmap`
 - `so-crates`
 - `sonic-visualiser`
 - `sqlmap`
 - `sstv`
 - `steghide`
+- `stegseek`
+- `stegsolve`
+- `subfinder`
 - `sysmontools`
 - `testdisk`
+- `theharvester`
 - `tplmap`
 - `trufflehog`
 - `unzip`
-- `volatility-toolkit`
+- `visidata`
+- `vleapp`
 - `volatility2-bin`
+- `volatility-toolkit`
+- `wafw00f`
+- `whatweb`
 - `wordlists`
+- `xsstrike`
+- `yara`
+- `zeek`
 - `zsteg`
 
 ### dev
 **Enabled services / programs:**
 - `uv`
+- `zathura`
 
 **Packages:**
 - ``
@@ -346,8 +404,11 @@ the standalone Home Manager configuration.
 - `android-tools`
 - `cargo`
 - `code-cursor`
+- `gnumake`
+- `go`
 - `jdk21`
 - `jetbrains.idea`
+- `lazygit`
 - `ltex-ls`
 - `nil`
 - `nixfmt`
@@ -358,13 +419,6 @@ the standalone Home Manager configuration.
 - `tmux`
 - `typst`
 - `unityhub`
-
-### virtualization
-
-**Packages:**
-- ``
-- `quickemu`
-- `quickgui`
 
 ## Hardware Modules
 
@@ -380,7 +434,6 @@ Reusable hardware modules live in `modules/hardware/` and are imported by host c
 - `modules/hardware/samsung-galaxy-book/audio.nix`
 - `modules/hardware/samsung-galaxy-book/default.nix`
 - `modules/hardware/samsung-galaxy-book/display-brightness.nix`
-- `modules/hardware/samsung-galaxy-book/egpu-brightness.nix`
 - `modules/hardware/samsung-galaxy-book/egpu-disconnect.nix`
 - `modules/hardware/samsung-galaxy-book/fingerprint.nix`
 - `modules/hardware/samsung-galaxy-book/fn-keys/default.nix`
