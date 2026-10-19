@@ -395,6 +395,7 @@ the standalone Home Manager configuration.
 - `go`
 - `jdk21`
 - `jetbrains.idea`
+- `lazygit`
 - `ltex-ls`
 - `nil`
 - `nixfmt`
