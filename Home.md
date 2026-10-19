@@ -262,12 +262,13 @@ the standalone Home Manager configuration.
 
 **Packages:**
 - ``
+- `aleapp`
 - `analyzeMFT`
 - `apk-mitm`
 - `apktool`
 - `arjun`
-- `autopsy`
 - `avml`
+- `batch-leapp`
 - `bettercap`
 - `binutils`
 - `binwalk`
@@ -282,6 +283,7 @@ the standalone Home Manager configuration.
 - `chainsaw`
 - `chisel`
 - `ciphey`
+- `cleapp`
 - `coercer`
 - `commix`
 - `ctf-dl`
@@ -289,6 +291,7 @@ the standalone Home Manager configuration.
 - `dalfox`
 - `detect-it-easy`
 - `dislocker`
+- `dleapp`
 - `dwarf2json`
 - `elfutils`
 - `enum4linux-ng`
@@ -304,18 +307,22 @@ the standalone Home Manager configuration.
 - `flask-unsign`
 - `ghidra`
 - `git-dumper`
+- `gleapp`
 - `gobuster`
 - `haiti`
 - `hashcat`
 - `hashid`
 - `hayabusa`
+- `hindsight`
 - `httpx`
 - `ida-pro`
+- `ileapp`
 - `imhex`
 - `jadx`
 - `john`
 - `katana`
 - `kerbrute`
+- `lava`
 - `libesedb`
 - `libewf`
 - `libfsntfs`
@@ -323,6 +330,7 @@ the standalone Home Manager configuration.
 - `libpff`
 - `libscca`
 - `ligolo-ng`
+- `lleapp`
 - `metasploit`
 - `mimikatz`
 - `mitm6`
@@ -348,6 +356,7 @@ the standalone Home Manager configuration.
 - `registry-spy`
 - `regripper`
 - `responder`
+- `rleapp`
 - `rsactftool`
 - `rusthound-ce`
 - `sage`
@@ -370,6 +379,7 @@ the standalone Home Manager configuration.
 - `trufflehog`
 - `unzip`
 - `visidata`
+- `vleapp`
 - `volatility-toolkit`
 - `volatility2-bin`
 - `wafw00f`
@@ -421,7 +431,6 @@ Reusable hardware modules live in `modules/hardware/` and are imported by host c
 - `modules/hardware/samsung-galaxy-book/audio.nix`
 - `modules/hardware/samsung-galaxy-book/default.nix`
 - `modules/hardware/samsung-galaxy-book/display-brightness.nix`
-- `modules/hardware/samsung-galaxy-book/egpu-brightness.nix`
 - `modules/hardware/samsung-galaxy-book/egpu-disconnect.nix`
 - `modules/hardware/samsung-galaxy-book/fingerprint.nix`
 - `modules/hardware/samsung-galaxy-book/fn-keys/default.nix`
