@@ -403,14 +403,17 @@ the standalone Home Manager configuration.
 - `code-cursor`
 - `gnumake`
 - `go`
+- `gopls`
 - `jdk21`
 - `jetbrains.idea`
 - `lazygit`
 - `ltex-ls`
 - `nil`
 - `nixfmt`
+- `powershell`
 - `processing`
 - `python3Packages.pip`
+- `stable.semgrep`
 - `texliveFull`
 - `tinymist`
 - `tmux`
