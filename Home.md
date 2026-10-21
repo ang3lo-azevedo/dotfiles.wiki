@@ -233,7 +233,6 @@ the standalone Home Manager configuration.
 
 **Packages:**
 - ``
-- `audacity`
 - `gimp`
 - `inform7`
 - `inkscape`
@@ -274,7 +273,6 @@ the standalone Home Manager configuration.
 - `binwalk`
 - `bkcrack`
 - `bloodhound`
-- `bulk_extractor`
 - `burpsuite`
 - `caido-cli`
 - `caido-desktop`
@@ -336,7 +334,6 @@ the standalone Home Manager configuration.
 - `mitm6`
 - `naabu`
 - `netexec`
-- `networkminer`
 - `nmap`
 - `nuclei`
 - `one_gadget`
