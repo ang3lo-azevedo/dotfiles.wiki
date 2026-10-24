@@ -235,7 +235,6 @@ the standalone Home Manager configuration.
 
 **Packages:**
 - ``
-- `audacity`
 - `gimp`
 - `inform7`
 - `inkscape`
@@ -269,7 +268,6 @@ the standalone Home Manager configuration.
 - `apk-mitm`
 - `apktool`
 - `arjun`
-- `autopsy`
 - `avml`
 - `batch-leapp`
 - `bettercap`
@@ -277,7 +275,6 @@ the standalone Home Manager configuration.
 - `binwalk`
 - `bkcrack`
 - `bloodhound`
-- `bulk_extractor`
 - `burpsuite`
 - `caido-cli`
 - `caido-desktop`
@@ -339,10 +336,10 @@ the standalone Home Manager configuration.
 - `mitm6`
 - `naabu`
 - `netexec`
-- `networkminer`
 - `nmap`
 - `nuclei`
 - `one_gadget`
+- `openldap`
 - `outguess`
 - `patchelf`
 - `pdfcrack`
@@ -406,14 +403,17 @@ the standalone Home Manager configuration.
 - `code-cursor`
 - `gnumake`
 - `go`
+- `gopls`
 - `jdk21`
 - `jetbrains.idea`
 - `lazygit`
 - `ltex-ls`
 - `nil`
 - `nixfmt`
+- `powershell`
 - `processing`
 - `python3Packages.pip`
+- `stable.semgrep`
 - `texliveFull`
 - `tinymist`
 - `tmux`
