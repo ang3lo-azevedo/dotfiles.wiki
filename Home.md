@@ -275,6 +275,7 @@ the standalone Home Manager configuration.
 - `binwalk`
 - `bkcrack`
 - `bloodhound`
+- `bloodhound-quickwin`
 - `burpsuite`
 - `caido-cli`
 - `caido-desktop`
