@@ -272,7 +272,7 @@ the standalone Home Manager configuration.
 - `binutils`
 - `binwalk`
 - `bkcrack`
-- `bloodhound`
+- `bloodhound-quickwin`
 - `burpsuite`
 - `caido-cli`
 - `caido-desktop`
@@ -337,6 +337,7 @@ the standalone Home Manager configuration.
 - `nmap`
 - `nuclei`
 - `one_gadget`
+- `openldap`
 - `outguess`
 - `patchelf`
 - `pdf-parser`
@@ -406,7 +407,9 @@ the standalone Home Manager configuration.
 - `lazygit`
 - `ltex-ls`
 - `nil`
+- `nix-output-monitor`
 - `nixfmt`
+- `nvd`
 - `powershell`
 - `processing`
 - `python3Packages.pip`
