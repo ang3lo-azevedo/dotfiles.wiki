@@ -343,9 +343,9 @@ the standalone Home Manager configuration.
 - `openldap`
 - `outguess`
 - `patchelf`
+- `pdf-parser`
 - `pdfcrack`
 - `pdfid`
-- `pdf-parser`
 - `pngcheck`
 - `poppler`
 - `pspy`
@@ -381,8 +381,8 @@ the standalone Home Manager configuration.
 - `unzip`
 - `visidata`
 - `vleapp`
-- `volatility2-bin`
 - `volatility-toolkit`
+- `volatility2-bin`
 - `wafw00f`
 - `whatweb`
 - `wordlists`
@@ -410,7 +410,9 @@ the standalone Home Manager configuration.
 - `lazygit`
 - `ltex-ls`
 - `nil`
+- `nix-output-monitor`
 - `nixfmt`
+- `nvd`
 - `powershell`
 - `processing`
 - `python3Packages.pip`
