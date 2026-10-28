@@ -67,19 +67,17 @@ Current outputs: `nixosConfigurations.pc-angelo`, `nixosConfigurations.server-an
 
 ## Hosts
 
+### `pc-angelo-win`
+- _Windows host managed via Ansible (bootstrap.ps1 + playbook.yml), no NixOS configuration._
+
 ### `pc-angelo`
 - Configuration: `hosts/pc-angelo/configuration.nix`
 - Disk layout: `hosts/pc-angelo/disko.nix`
 - Hardware profile: `hosts/pc-angelo/hardware/galaxybook5`
 
-### `pc-angelo-win`
-- _Windows host managed via Ansible (bootstrap.ps1 + playbook.yml), no NixOS configuration._
-
 ### `proxmox-vm`
 - Configuration: `hosts/proxmox-vm/configuration.nix`
 - Hardware: `hosts/proxmox-vm/hardware-configuration.nix`
-
-### `toshiba-laptop`
 
 ## Custom Packages
 
@@ -115,6 +113,16 @@ the standalone Home Manager configuration.
 - `proton-linuwux`
 - `steamtinkerlaunch`
 
+### networking
+
+**Packages:**
+- ``
+- `coreutils`
+- `gawk`
+- `iproute2`
+- `networkmanager`
+- `systemd`
+
 ### services
 **Enabled services / programs:**
 - `cpak`
@@ -140,8 +148,8 @@ the standalone Home Manager configuration.
 - `git`
 - `gparted`
 - `ntfs3g`
-- `pcsclite`
 - `pcsc-tools`
+- `pcsclite`
 - `ragenix`
 - `vim`
 - `wget`
@@ -274,7 +282,6 @@ the standalone Home Manager configuration.
 - `binutils`
 - `binwalk`
 - `bkcrack`
-- `bloodhound`
 - `bloodhound-quickwin`
 - `burpsuite`
 - `caido-cli`
