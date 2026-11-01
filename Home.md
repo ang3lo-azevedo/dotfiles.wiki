@@ -415,9 +415,10 @@ the standalone Home Manager configuration.
 - `jdk21`
 - `jetbrains.idea`
 - `lazygit`
-- `ltex-ls`
+- `ltex-ls-plus`
 - `nil`
 - `nix-output-monitor`
+- `nix-tree`
 - `nixfmt`
 - `nvd`
 - `powershell`
