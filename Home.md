@@ -429,7 +429,6 @@ the standalone Home Manager configuration.
 - `tinymist`
 - `tmux`
 - `typst`
-- `unityhub`
 
 ## Hardware Modules
 
