@@ -29,6 +29,7 @@ Personal NixOS configuration for `pc-angelo` (desktop / Samsung Galaxy Book lapt
 | `xddxdd-nur` | bambu-studio-bin and other NUR packages |
 | `nixpkgs-xr` | OpenXR / VR packages for NixOS |
 | `antigravity-nix` | Google Antigravity tool packaging |
+| `antigravity-filter-bypass` | Antigravity safety-filter Stop hook plugin (non-flake src) |
 | `nixvirt` | Declarative libvirt domains |
 | `samsung-galaxy-book-linux-fixes` | Kernel/module fixes for Samsung Galaxy Book (non-flake src) |
 | `libfprint-src` | libfprint fork with EgisTec SDCP fingerprint support (non-flake src) |
@@ -243,6 +244,7 @@ the standalone Home Manager configuration.
 
 **Packages:**
 - ``
+- `blender`
 - `gimp`
 - `inform7`
 - `inkscape`
@@ -416,6 +418,7 @@ the standalone Home Manager configuration.
 - `glm`
 - `gnumake`
 - `go`
+- `google-antigravity-cli`
 - `gopls`
 - `jdk21`
 - `jetbrains.idea`
@@ -436,6 +439,12 @@ the standalone Home Manager configuration.
 - `tinymist`
 - `tmux`
 - `typst`
+
+### theming
+
+**Packages:**
+- ``
+- `papirus-icon-theme`
 
 ## Hardware Modules
 
