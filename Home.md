@@ -96,7 +96,7 @@ the standalone Home Manager configuration.
 
 - `overlays/android-studio-local-build.nix`, Force the Android Studio unwrapped derivation to build locally.
 - `overlays/angr.nix`, angr overlay
-- `overlays/appimage-local-build.nix`, Force appimageTools AppImage extraction and buildFHSEnv rootfs to build locally.
+- `overlays/appimage-local-build.nix`, Keep appimageTools AppImage extraction off the eu.nixbuild.net remote builder.
 - `overlays/build-fixes.nix`, Temporary build fixes for upstream nixpkgs packages until fixes land upstream
 - `overlays/firefox-addons.nix`, firefox-addons overlay
 - `overlays/python-packages.nix`, Import our complex angr packaging fixes (commented out due to missing pyxdia in nixpkgs)
