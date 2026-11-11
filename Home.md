@@ -94,7 +94,10 @@ Nixpkgs overlays live in `overlays/` and are applied through the shared
 `sharedOverlays` list in `flake.nix`, which feeds both the NixOS package set and
 the standalone Home Manager configuration.
 
+- `overlays/android-studio-local-build.nix`, Force the Android Studio unwrapped derivation to build locally.
 - `overlays/angr.nix`, angr overlay
+- `overlays/appimage-local-build.nix`, Force appimageTools AppImage extraction and buildFHSEnv rootfs to build locally.
+- `overlays/build-fixes.nix`, Temporary build fixes for upstream nixpkgs packages until fixes land upstream
 - `overlays/firefox-addons.nix`, firefox-addons overlay
 - `overlays/python-packages.nix`, Import our complex angr packaging fixes (commented out due to missing pyxdia in nixpkgs)
 
@@ -126,7 +129,6 @@ the standalone Home Manager configuration.
 
 ### services
 **Enabled services / programs:**
-- `cpak`
 - `mullvad-vpn`
 
 **Packages:**
@@ -136,9 +138,6 @@ the standalone Home Manager configuration.
 - `xdg-desktop-portal-termfilechooser`
 
 ### utilities
-**Enabled services / programs:**
-- `gvfs`
-- `udisks2`
 
 **Packages:**
 - ``
