@@ -36,7 +36,6 @@ Personal NixOS configuration for `pc-angelo` (desktop / Samsung Galaxy Book lapt
 | `firefox-addons` | Firefox add-on packages for Home Manager |
 | `berberman` | berberman's flakes, provides apple-color-emoji |
 | `nirinit` | nirinit Niri window manager init helper |
-| `niri-main` | niri main branch, patched with shake-to-find-cursor (PR #2797) |
 | `pear-desktop` | Pear Desktop (formerly youtube-music) electron app |
 | `affinity-nix` | Affinity Designer/Photo/Publisher NixOS modules |
 | `mpv-config` | Personal mpv configuration (non-flake src) |
@@ -99,6 +98,7 @@ the standalone Home Manager configuration.
 - `overlays/appimage-local-build.nix`, Keep appimageTools AppImage extraction off the eu.nixbuild.net remote builder.
 - `overlays/build-fixes.nix`, Temporary build fixes for upstream nixpkgs packages until fixes land upstream
 - `overlays/firefox-addons.nix`, firefox-addons overlay
+- `overlays/local-builds.nix`, Keep pure binary extractions, autoPatchelf, and lightweight wrappers off
 - `overlays/python-packages.nix`, Import our complex angr packaging fixes (commented out due to missing pyxdia in nixpkgs)
 
 ## System Modules
@@ -402,7 +402,6 @@ the standalone Home Manager configuration.
 ### dev
 **Enabled services / programs:**
 - `uv`
-- `zathura`
 
 **Packages:**
 - ``
@@ -417,7 +416,6 @@ the standalone Home Manager configuration.
 - `glm`
 - `gnumake`
 - `go`
-- `google-antigravity-cli`
 - `gopls`
 - `jdk21`
 - `jetbrains.idea`
@@ -433,11 +431,15 @@ the standalone Home Manager configuration.
 - `powershell`
 - `processing`
 - `python3Packages.pip`
-- `stable.semgrep`
+- `resurrect`
+- `semgrep`
+- `sensible`
 - `texliveFull`
 - `tinymist`
-- `tmux`
 - `typst`
+- `vim-tmux-navigator`
+- `websocat`
+- `yank`
 
 ### theming
 
@@ -460,6 +462,7 @@ Reusable hardware modules live in `modules/hardware/` and are imported by host c
 - `modules/hardware/samsung-galaxy-book/default.nix`
 - `modules/hardware/samsung-galaxy-book/display-brightness.nix`
 - `modules/hardware/samsung-galaxy-book/egpu-disconnect.nix`
+- `modules/hardware/samsung-galaxy-book/egpu-mouse-fix.nix`
 - `modules/hardware/samsung-galaxy-book/fingerprint.nix`
 - `modules/hardware/samsung-galaxy-book/fn-keys/default.nix`
 - `modules/hardware/samsung-galaxy-book/fn-keys/keyd.nix`
