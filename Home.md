@@ -95,10 +95,10 @@ the standalone Home Manager configuration.
 
 - `overlays/android-studio-local-build.nix`, Force the Android Studio unwrapped derivation to build locally.
 - `overlays/angr.nix`, angr overlay
-- `overlays/appimage-local-build.nix`, Keep appimageTools AppImage extraction off the eu.nixbuild.net remote builder.
+- `overlays/appimage-local-build.nix`, Build AppImage unpacks locally instead of uploading them to remote builders
 - `overlays/build-fixes.nix`, Temporary build fixes for upstream nixpkgs packages until fixes land upstream
 - `overlays/firefox-addons.nix`, firefox-addons overlay
-- `overlays/local-builds.nix`, Keep pure binary extractions, autoPatchelf, and lightweight wrappers off
+- `overlays/local-builds.nix`, Keep pure binary extractions, autoPatchelf, and lightweight wrappers
 - `overlays/python-packages.nix`, Import our complex angr packaging fixes (commented out due to missing pyxdia in nixpkgs)
 
 ## System Modules
@@ -205,6 +205,7 @@ the standalone Home Manager configuration.
 - `pwvucontrol`
 - `qpwgraph`
 - `restic-browser`
+- `scrcpy`
 - `sqlitebrowser`
 - `universal-android-debloater`
 - `wlr-randr`
@@ -263,7 +264,6 @@ the standalone Home Manager configuration.
 - `owmods-gui`
 - `prismlauncher`
 - `protonup-qt`
-- `sidequest`
 - `steamidra`
 - `umu-launcher`
 - `xr.wayvr`
@@ -419,6 +419,7 @@ the standalone Home Manager configuration.
 - `gopls`
 - `jdk21`
 - `jetbrains.idea`
+- `just`
 - `lazygit`
 - `libGL`
 - `ltex-ls-plus`
@@ -426,6 +427,7 @@ the standalone Home Manager configuration.
 - `nix-output-monitor`
 - `nix-tree`
 - `nixfmt`
+- `nodejs`
 - `nvd`
 - `pkg-config`
 - `powershell`
@@ -455,6 +457,7 @@ Reusable hardware modules live in `modules/hardware/` and are imported by host c
 - `modules/hardware/bluetooth.nix`
 - `modules/hardware/fwupd.nix`
 - `modules/hardware/intelgpu.nix`
+- `modules/hardware/mesa-git.nix`
 - `modules/hardware/thunderbolt.nix`
 
 ### `samsung-galaxy-book`
