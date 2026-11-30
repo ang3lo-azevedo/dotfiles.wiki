@@ -93,7 +93,7 @@ Nixpkgs overlays live in `overlays/` and are applied through the shared
 `sharedOverlays` list in `flake.nix`, which feeds both the NixOS package set and
 the standalone Home Manager configuration.
 
-- `overlays/android-studio-local-build.nix`, Force the Android Studio unwrapped derivation to build locally.
+- `overlays/android-studio-local-build.nix`, Force android-studio unwrapped derivation to unpack locally instead of remote builders
 - `overlays/angr.nix`, angr overlay
 - `overlays/appimage-local-build.nix`, Build AppImage unpacks locally instead of uploading them to remote builders
 - `overlays/build-fixes.nix`, Temporary build fixes for upstream nixpkgs packages until fixes land upstream
