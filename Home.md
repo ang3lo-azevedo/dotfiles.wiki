@@ -130,6 +130,8 @@ the standalone Home Manager configuration.
 ### services
 **Enabled services / programs:**
 - `mullvad-vpn`
+- `nordvpn`
+- `openlogi`
 
 **Packages:**
 - ``
@@ -166,6 +168,16 @@ the standalone Home Manager configuration.
 - `pciutils`
 - `podman-compose`
 - `virtiofsd`
+
+### cyber
+
+**Packages:**
+- ``
+- `dirbWordlists`
+- `nmap`
+- `rockyou`
+- `seclists`
+- `wfuzz`
 
 ### dev
 
@@ -299,6 +311,7 @@ the standalone Home Manager configuration.
 - `ctfd-parser`
 - `dalfox`
 - `detect-it-easy`
+- `dirbWordlists`
 - `dislocker`
 - `dleapp`
 - `dwarf2json`
@@ -321,7 +334,7 @@ the standalone Home Manager configuration.
 - `haiti`
 - `hashcat`
 - `hashid`
-- `hayabusa`
+- `hayabusa-sec`
 - `hindsight`
 - `httpx`
 - `ida-pro`
@@ -366,10 +379,12 @@ the standalone Home Manager configuration.
 - `regripper`
 - `responder`
 - `rleapp`
+- `rockyou`
 - `rsactftool`
 - `rusthound-ce`
 - `sage`
 - `scalpel`
+- `seclists`
 - `sidr`
 - `sleuthkit`
 - `smbmap`
@@ -392,8 +407,8 @@ the standalone Home Manager configuration.
 - `volatility-toolkit`
 - `volatility2-bin`
 - `wafw00f`
+- `wfuzz`
 - `whatweb`
-- `wordlists`
 - `xsstrike`
 - `yara`
 - `zeek`
@@ -455,6 +470,7 @@ Reusable hardware modules live in `modules/hardware/` and are imported by host c
 
 - `modules/hardware/amdgpu.nix`
 - `modules/hardware/bluetooth.nix`
+- `modules/hardware/egpu-rebar.nix`
 - `modules/hardware/fwupd.nix`
 - `modules/hardware/intelgpu.nix`
 - `modules/hardware/mesa-git.nix`
