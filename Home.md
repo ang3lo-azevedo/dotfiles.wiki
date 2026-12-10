@@ -432,8 +432,8 @@ the standalone Home Manager configuration.
 - `gnumake`
 - `go`
 - `gopls`
+- `intellij-idea`
 - `jdk21`
-- `jetbrains.idea`
 - `just`
 - `lazygit`
 - `libGL`
@@ -486,6 +486,7 @@ Reusable hardware modules live in `modules/hardware/` and are imported by host c
 - `modules/hardware/samsung-galaxy-book/fn-keys/default.nix`
 - `modules/hardware/samsung-galaxy-book/fn-keys/keyd.nix`
 - `modules/hardware/samsung-galaxy-book/gaze.nix`
+- `modules/hardware/samsung-galaxy-book/resume-pl1-fix.nix`
 - `modules/hardware/samsung-galaxy-book/usbc-video-fix.nix`
 - `modules/hardware/samsung-galaxy-book/webcam.nix`
 
