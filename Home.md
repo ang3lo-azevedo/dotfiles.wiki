@@ -93,13 +93,13 @@ Nixpkgs overlays live in `overlays/` and are applied through the shared
 `sharedOverlays` list in `flake.nix`, which feeds both the NixOS package set and
 the standalone Home Manager configuration.
 
-- `overlays/android-studio-local-build.nix`, Force android-studio unwrapped derivation to unpack locally instead of remote builders
+- `overlays/android-studio-local-build.nix`, Unpack locally instead of uploading the archive to remote builders
 - `overlays/angr.nix`, angr overlay
-- `overlays/appimage-local-build.nix`, Build AppImage unpacks locally instead of uploading them to remote builders
-- `overlays/build-fixes.nix`, Temporary build fixes for upstream nixpkgs packages until fixes land upstream
+- `overlays/appimage-local-build.nix`, Unpack AppImages locally instead of uploading them to remote builders
+- `overlays/build-fixes.nix`, Temporary build fixes for nixpkgs packages until they land upstream
 - `overlays/firefox-addons.nix`, firefox-addons overlay
-- `overlays/local-builds.nix`, Keep pure binary extractions, autoPatchelf, and lightweight wrappers
-- `overlays/python-packages.nix`, Import our complex angr packaging fixes (commented out due to missing pyxdia in nixpkgs)
+- `overlays/local-builds.nix`, Binary extractions and light wrappers: cheaper to build locally than to upload
+- `overlays/python-packages.nix`, python-packages overlay
 
 ## System Modules
 
@@ -228,7 +228,6 @@ the standalone Home Manager configuration.
 - `fuzzel`
 - `hyprlock`
 - `swayidle`
-- `swaylock`
 - `swaync`
 
 **Packages:**
@@ -292,7 +291,6 @@ the standalone Home Manager configuration.
 - `avml`
 - `batch-leapp`
 - `bettercap`
-- `binutils`
 - `binwalk`
 - `bkcrack`
 - `bloodhound-quickwin`
