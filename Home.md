@@ -186,7 +186,6 @@ the standalone Home Manager configuration.
 - `arduino-ide`
 
 ### Core
-- `fstrim`
 - `openssh`
 - `nix-ld`
 
