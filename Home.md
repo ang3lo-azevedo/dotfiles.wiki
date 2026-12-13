@@ -245,6 +245,7 @@ the standalone Home Manager configuration.
 - `slurp`
 - `swaybg`
 - `wl-clipboard`
+- `wl-mirror`
 - `wtype`
 - `xwayland-satellite`
 
