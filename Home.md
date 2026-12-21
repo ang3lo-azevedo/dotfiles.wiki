@@ -37,6 +37,7 @@ Personal NixOS configuration for `pc-angelo` (desktop / Samsung Galaxy Book lapt
 | `berberman` | berberman's flakes, provides apple-color-emoji |
 | `nirinit` | nirinit Niri window manager init helper |
 | `pear-desktop` | Pear Desktop (formerly youtube-music) electron app |
+| `sonata` | Sonata multi-source music player (Tauri GUI and terminal client) |
 | `affinity-nix` | Affinity Designer/Photo/Publisher NixOS modules |
 | `mpv-config` | Personal mpv configuration (non-flake src) |
 | `trakt-scrobbler-src` | Trakt scrobbler source used for local package (non-flake src) |
@@ -108,8 +109,6 @@ the standalone Home Manager configuration.
 - `niri`
 
 ### gaming
-**Enabled services / programs:**
-- `gamemode`
 
 **Packages:**
 - ``
@@ -480,11 +479,13 @@ Reusable hardware modules live in `modules/hardware/` and are imported by host c
 - `modules/hardware/samsung-galaxy-book/display-brightness.nix`
 - `modules/hardware/samsung-galaxy-book/egpu-disconnect.nix`
 - `modules/hardware/samsung-galaxy-book/egpu-mouse-fix.nix`
+- `modules/hardware/samsung-galaxy-book/egpu-usb-audio-fix.nix`
 - `modules/hardware/samsung-galaxy-book/fingerprint.nix`
 - `modules/hardware/samsung-galaxy-book/fn-keys/default.nix`
 - `modules/hardware/samsung-galaxy-book/fn-keys/keyd.nix`
 - `modules/hardware/samsung-galaxy-book/gaze.nix`
 - `modules/hardware/samsung-galaxy-book/resume-pl1-fix.nix`
+- `modules/hardware/samsung-galaxy-book/touch-to-pointer.nix`
 - `modules/hardware/samsung-galaxy-book/usbc-video-fix.nix`
 - `modules/hardware/samsung-galaxy-book/webcam.nix`
 
