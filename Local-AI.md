@@ -20,7 +20,7 @@ Everything runs on this machine: models in llama.cpp behind llama-swap, a chat U
 |---|---|---|---|
 | `qwen4-35b-a3b` | OS-Software Qwen4 35B-A3B Heretic v3, Unsloth UD-Q3_K_XL | default: chat, research, writing (open-webui default when docked) | external disk |
 | `qwen4-35b-a3b-coder` | OS-Software Qwen4 35B-A3B Heretic v3, GSQ-RCO IQ3_XXS | coding (Zed, opencode, aider) | external disk |
-| `minicpm5-15b-a2.5b` | SC117 MiniCPM5 15B-A2.5B abliterated, FIT-Q4_K_M | undocked fallback (iGPU), commit-message fallback | internal disk and external disk |
+| `minicpm5-15b-a2.5b` | SC117 MiniCPM5 15B-A2.5B abliterated, FIT-Q4_K_M | undocked fallback (iGPU) | internal disk and external disk |
 
 Qwen4 35B-A3B is a Mixture of Experts: 35B parameters in the experts, about 3B active per token, plus a 20.5B per-layer embedding table (PLE) in the second GGUF file. The PLE is a lookup table that reads only a few MB per answer, so it stays in system RAM at almost no cost. Both builds share the same PLE file (a hard link), so it is stored once. It is Unsloth's Q8_0 table rather than the IQ4_NL one the builds ship with: Unsloth measured ~6% lower KLD, and since the table is never in VRAM and only a few rows are read per token, the bigger file costs disk space and nothing else.
 
@@ -138,7 +138,7 @@ llama-swap always reads the same path, so its config never changes when the dock
 | Client | Model | Notes |
 |---|---|---|
 | Zed agent | `qwen4-35b-a3b-coder` | `openai_compatible.llama-cpp` provider. `capabilities.tools = true` on each model, otherwise Zed sends no tools and the agent pastes code into the chat instead of editing files. Zed requires a key, so the wrapper sets `LLAMA_CPP_API_KEY=local` |
-| Zed commit messages | the loaded model, else MiniCPM5 | reads `/running` and reuses whatever llama-swap has loaded, so a commit message never evicts the coder |
+| Zed commit messages | `qwen4-35b-a3b-coder` | native `commit_message_model`, usually already loaded so no swap, unavailable undocked |
 | opencode | any of the three | `limit.context` per model (matching each `--ctx-size`, with 16k output for reasoning), otherwise it overflows and loops re-reading files |
 | aider | `qwen4-35b-a3b-coder` | `openai/` models via `openai-api-base`, context window in `.aider.model.metadata.json`, no auto-commits, no attribution lines |
 
