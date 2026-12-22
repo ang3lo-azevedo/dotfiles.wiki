@@ -6,6 +6,7 @@
   - [Code Editors](Code-Editors)
 - [Hardware Fixes](Hardware)
 - [External GPU](EGPU)
+- [Local AI](Local-AI)
 - [Cyber Security](CyberSecurity)
   - [IDA Pro](IDA-Pro)
   - [Binary Ninja](Binary-Ninja)
