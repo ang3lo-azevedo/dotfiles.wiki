@@ -1,6 +1,6 @@
 # Local AI
 
-Everything runs on this machine: models in llama.cpp behind llama-swap, a chat UI in open-webui, web search through a private SearXNG, and editor clients pointed at the same llama-swap. Nothing is sent to a cloud model.
+Everything runs on this machine: models in llama.cpp behind llama-swap, a chat UI in open-webui, web search through a private SearXNG and editor clients pointed at the same llama-swap. Nothing is sent to a cloud model.
 
 ## Layout
 
@@ -22,7 +22,7 @@ Everything runs on this machine: models in llama.cpp behind llama-swap, a chat U
 | `qwen4-35b-a3b-coder` | OS-Software Qwen4 35B-A3B Heretic v3, GSQ-RCO IQ3_XXS | coding (Zed, opencode, aider) | external disk |
 | `minicpm5-15b-a2.5b` | SC117 MiniCPM5 15B-A2.5B abliterated, FIT-Q4_K_M | undocked fallback (iGPU) | internal disk and external disk |
 
-Qwen4 35B-A3B is a Mixture of Experts: 35B parameters in the experts, about 3B active per token, plus a 20.5B per-layer embedding table (PLE) in the second GGUF file. The PLE is a lookup table that reads only a few MB per answer, so it stays in system RAM at almost no cost. Both builds share the same PLE file (a hard link), so it is stored once. It is Unsloth's Q8_0 table rather than the IQ4_NL one the builds ship with: Unsloth measured ~6% lower KLD, and since the table is never in VRAM and only a few rows are read per token, the bigger file costs disk space and nothing else.
+Qwen4 35B-A3B is a Mixture of Experts: 35B parameters in the experts, about 3B active per token, plus a 20.5B per-layer embedding table (PLE) in the second GGUF file. The PLE is a lookup table that reads only a few MB per answer, so it stays in system RAM at almost no cost. Both builds share the same PLE file (a hard link), so it is stored once. It is Unsloth's Q8_0 table rather than the IQ4_NL one the builds ship with: Unsloth measured ~6% lower KLD. Since the table is never in VRAM and only a few rows are read per token, the bigger file costs disk space and nothing else.
 
 The abliterated builds have the refusal behaviour removed, which matters for security work. Heretic v3 took refusals from 206/208 to 2/208 (0/47 with thinking on) with MMLU unchanged (81.58% to 81.51%). It edits 44 dense tensors and leaves the routed experts and the MTP head bit-identical. It replaced SC117's abliteration, which still refused 10% of prompts. Its embedded chat templates were checked for injected commands before use: one "uncensored" Qwen4 upload on Hugging Face hid a shell injection there.
 
@@ -99,14 +99,14 @@ Inkling 2 Mini (SC117 FIT IQ3_XXS, 11.5 GB) on the iGPU: 15 to 16 tok/s and 157 
 | `qwen4-35b-a3b` (prose / long prompt read) | 45 tok/s | 39 / 576 tok/s | 33 / 448 tok/s | **30 / 392 tok/s** |
 | `qwen4-35b-a3b-coder` (code / long prompt read) | 81 tok/s | 72 / ~1300 tok/s, fits whole | **68 / 608 tok/s** | 55 tok/s |
 
-  The prose model is already partly on the CPU, so going to 128k costs it ~20%. The coder fits the GPU whole up to 64k. At 96k some experts spill to the CPU, which barely changes generation but halves prompt reading, and 128k slows generation too.
-- `--fit` (on by default) moves expert weights to system RAM until the rest fits in VRAM. Pinning tensors with `-ot` switches `--fit` off in this llama.cpp build, and the model then overflows VRAM and the GPU resets.
+  The prose model is already partly on the CPU, so going to 128k costs it ~20%. The coder fits the GPU whole up to 64k. At 96k some experts spill to the CPU, which barely changes generation but halves prompt reading. 128k slows generation too.
+- `--fit` (on by default) moves expert weights to system RAM until the rest fits in VRAM. Pinning tensors with `-ot` switches `--fit` off in this llama.cpp build. The model then overflows VRAM and the GPU resets.
 - The prose model uses 2048-token batches: long prompts copy its CPU-side experts over Thunderbolt once per batch. The coder uses 512-token micro-batches so the MTP context still fits beside it.
 - `--threads 4`: the default picked 2 for the CPU-side experts. 8 is no faster than the 4 P-cores.
-- `llama-serve.sh` passes `--device` for the card named "RX 9060 XT". Vulkan numbers devices in enumeration order, which shifts with the dock, and without `--device` llama.cpp would also split the model onto the iGPU.
+- `llama-serve.sh` passes `--device` for the card named "RX 9060 XT". Vulkan numbers devices in enumeration order, which shifts with the dock. Without `--device` llama.cpp would also split the model onto the iGPU.
 - llama-swap runs one model at a time. Switching between the two Qwen4 builds reloads from the external disk in ~40 s.
 - llama.cpp is overridden to b13590 (nixpkgs is at b12977, where the MTP head never engages). From b13265 the Vulkan backend compiles shaders at runtime with a bundled shaderc that CMake would download. The override pins the four archives from `ggml/src/ggml-vulkan/cmake/shaderc/sources.json` and passes them with `GGML_VULKAN_SHADERC_SOURCE_DIR`, like upstream's `.devops/nix/package.nix`. Bumping the tag means copying the new hashes from that file.
-- b13590 against b13264, same files and flags: the prose model went from 30 to 34 tok/s at 128k (prompt reading 392 to 503), the coder at 96k from 68 to 75 tok/s on code (608 to 720), and MiniCPM5 on the iGPU reads prompts at 313 tok/s instead of 87.
+- b13590 against b13264, same files and flags: the prose model went from 30 to 34 tok/s at 128k (prompt reading 392 to 503), the coder at 96k from 68 to 75 tok/s on code (608 to 720) and MiniCPM5 on the iGPU reads prompts at 313 tok/s instead of 87.
 - llama-server rejects a request bigger than the context instead of truncating it. Every client declares the window so it compacts or trims before hitting it.
 
 ## Docked and undocked
@@ -127,11 +127,11 @@ llama-swap always reads the same path, so its config never changes when the dock
   - `fetch_url` returns page text capped at 12,000 characters, with a 10 s load timeout so a dead site cannot stall the answer.
   - The code interpreter runs Python as WebAssembly (pyodide) in the browser tab, never on the host.
 - Web search and code interpreter start enabled for every model. All other builtin tool groups are off because their schemas cost about 5.6k tokens per message.
-- Documents: embeddings are computed inside open-webui on the CPU with `BAAI/bge-m3`, and hits are reordered by `BAAI/bge-reranker-v2-m3`. Both are multilingual. Running embeddings on the CPU keeps the chat model in VRAM.
+- Documents: embeddings are computed inside open-webui on the CPU with `BAAI/bge-m3`. Hits are reordered by `BAAI/bge-reranker-v2-m3`. Both are multilingual. Running embeddings on the CPU keeps the chat model in VRAM.
 
 ## Web search
 
-`searxng.nix` runs a private SearXNG bound to loopback with the JSON API on, using Google and Yandex. The self-hosted public instance keeps JSON closed, and the local one also works away from home. The secret key is generated on first boot into `/var/lib/searx-secret/env`, never in the Nix store.
+`searxng.nix` runs a private SearXNG bound to loopback with the JSON API on, using Google and Yandex. The self-hosted public instance keeps JSON closed. The local one also works away from home. The secret key is generated on first boot into `/var/lib/searx-secret/env`, never in the Nix store.
 
 ## Editors
 
