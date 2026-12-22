@@ -1,9 +1,9 @@
 # Installation Guide
 
-Follow these steps to deploy this NixOS configuration to a new machine or apply it to an existing NixOS installation.
+These steps deploy this NixOS configuration to a new machine. They also work to apply it to an existing NixOS install.
 
 ## 1. Initial Setup
-If you are starting from a fresh NixOS installation ISO, ensure you have an active internet connection and have partitioned your disks.
+If you are starting from a fresh NixOS ISO, first make sure you have a working internet connection. Your disks should already be partitioned.
 
 ## 2. Clone the Repository
 Clone this repository to your preferred location (e.g., `~/nix-config`):
@@ -19,13 +19,13 @@ sudo nixos-rebuild switch --flake .#pc-angelo
 ```
 
 ### Standalone Home Manager
-If you only want to apply the user-level configurations (e.g., on a non-NixOS Linux distro), you can use Home Manager standalone:
+You may only want the user-level configuration, for example on a non-NixOS Linux distro. In that case use Home Manager standalone:
 ```bash
 home-manager switch --flake .#ang3lo
 ```
 
 ## 4. Hardware-Specific Notes
-If you are deploying this to a Samsung Galaxy Book, make sure to check the specific hardware modules in `modules/hardware/samsung-galaxy-book/` which handle:
+If you are deploying this to a Samsung Galaxy Book, check the hardware modules in `modules/hardware/samsung-galaxy-book/` first. They handle:
 - Fingerprint sensor compatibility.
 - OmniVision Webcam Bayer decoding and rotation fixes.
 - Sound configurations.

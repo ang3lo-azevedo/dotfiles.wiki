@@ -1,18 +1,18 @@
 # Hardware & Hardware Fixes
 
-Hardware support, particularly for the **Samsung Galaxy Book 5 Pro / Book 4**, involves specific NixOS modules and configurations to address hardware quirks. These are defined in the `modules/hardware/samsung-galaxy-book/` directory.
+Hardware support, mostly for the Samsung Galaxy Book 5 Pro / Book 4, needs specific NixOS modules to work around the laptop's quirks. These live in the `modules/hardware/samsung-galaxy-book/` directory.
 
 ## Fingerprint Sensor
-Integration is handled via `fprintd` combined with a custom `libfprint` overlay. The overlay fetches a newer source, patches the `egismoc` driver to add support for the `1c7a:05a5` sensor device, and enables PAM authentication across the system (`login`, `sudo`, `swaylock`, etc.).
+The sensor is handled by `fprintd` with a custom `libfprint` overlay. The overlay pulls a newer source, patches the `egismoc` driver to add support for the `1c7a:05a5` sensor device and turns on PAM authentication across the system (`login`, `sudo`, `swaylock` and so on).
 
 ## Audio & Webcam
-Custom NixOS modules configure ALSA/Pipewire routing for the speakers. The Intel MIPI camera is enabled through a dedicated libcamera stack:
-- Custom tuning files (`ov02c10.yaml` / `ov02e10.yaml`) are injected into the libcamera software ISP to fix color balancing and purple tints.
-- A custom `bayer-fix-v0.7.patch` applies a hardware-level 180-degree rotation inside libcamera to properly decode the Bayer grid for cameras mounted upside down.
-- A background `camera-relay` service dynamically bridges libcamera to a `v4l2loopback` device named "Built-in Front Camera" for seamless application compatibility.
+Custom NixOS modules set up the ALSA/Pipewire routing for the speakers. The Intel MIPI camera runs through a dedicated libcamera stack:
+- Custom tuning files (`ov02c10.yaml` / `ov02e10.yaml`) go into the libcamera software ISP to fix color balancing and purple tints.
+- A custom `bayer-fix-v0.7.patch` applies a 180-degree rotation inside libcamera so the Bayer grid decodes correctly on cameras mounted upside down.
+- A background `camera-relay` service bridges libcamera to a `v4l2loopback` device named "Built-in Front Camera" so applications can use the camera.
 
 ## Keyboard & Function Keys
-Uses the `keyd` daemon for mapping specific `samsung-galaxybook` hardware keys, along with a custom script (`kbdillumtoggle.sh`) to toggle the keyboard backlight by interacting directly with the device hardware file.
+The `keyd` daemon maps the `samsung-galaxybook` hardware keys. A custom script (`kbdillumtoggle.sh`) toggles the keyboard backlight by writing to the device hardware file directly.
 
 ## Build Workarounds
-Temporary Nixpkgs overlays disable failing tests and parallel builds for packages like `sdl3` and `ibus` to ensure reliable system builds on this specific hardware environment.
+Temporary Nixpkgs overlays disable failing tests and parallel builds for packages like `sdl3` and `ibus` so the system builds reliably on this hardware.

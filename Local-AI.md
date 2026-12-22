@@ -20,7 +20,7 @@ Everything runs on this machine: models in llama.cpp behind llama-swap, a chat U
 |---|---|---|---|
 | `qwen4-35b-a3b` | OS-Software Qwen4 35B-A3B Heretic v3, Unsloth UD-Q3_K_XL | default: chat, research, writing (open-webui default when docked) | external disk |
 | `qwen4-35b-a3b-coder` | OS-Software Qwen4 35B-A3B Heretic v3, GSQ-RCO IQ3_XXS | coding (Zed, opencode, aider) | external disk |
-| `minicpm5-15b-a2.5b` | SC117 MiniCPM5 15B-A2.5B abliterated, FIT-Q4_K_M | undocked fallback (iGPU) | internal disk and external disk |
+| `minicpm5-15b-a2.5b` | SC117 MiniCPM5 15B-A2.5B abliterated, FIT-Q4_K_M | undocked fallback (iGPU) | internal disk (symlinked on the external) |
 
 Qwen4 35B-A3B is a Mixture of Experts: 35B parameters in the experts, about 3B active per token, plus a 20.5B per-layer embedding table (PLE) in the second GGUF file. The PLE is a lookup table that reads only a few MB per answer, so it stays in system RAM at almost no cost. Both builds share the same PLE file (a hard link), so it is stored once. It is Unsloth's Q8_0 table rather than the IQ4_NL one the builds ship with: Unsloth measured ~6% lower KLD. Since the table is never in VRAM and only a few rows are read per token, the bigger file costs disk space and nothing else.
 
