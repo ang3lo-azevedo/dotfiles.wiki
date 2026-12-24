@@ -18,17 +18,16 @@ Everything runs on this machine: models in llama.cpp behind llama-swap, a chat U
 
 | Model id | Build | Role | Lives on |
 |---|---|---|---|
-| `qwen4-35b-a3b` | OS-Software Qwen4 35B-A3B Heretic v3, Unsloth UD-Q3_K_XL | default: chat, research, writing (open-webui default when docked) | external disk |
-| `qwen4-35b-a3b-coder` | OS-Software Qwen4 35B-A3B Heretic v3, GSQ-RCO IQ3_XXS | coding (Zed, opencode, aider) | external disk |
+| `qwen4-35b-a3b` | OS-Software Qwen4 35B-A3B Heretic v3, Unsloth UD-Q3_K_XL | default when docked: chat, research, writing and coding | external disk |
 | `minicpm5-15b-a2.5b` | SC117 MiniCPM5 15B-A2.5B abliterated, FIT-Q4_K_M | undocked fallback (iGPU) | internal disk (symlinked on the external) |
 
-Qwen4 35B-A3B is a Mixture of Experts: 35B parameters in the experts, about 3B active per token, plus a 20.5B per-layer embedding table (PLE) in the second GGUF file. The PLE is a lookup table that reads only a few MB per answer, so it stays in system RAM at almost no cost. Both builds share the same PLE file (a hard link), so it is stored once. It is Unsloth's Q8_0 table rather than the IQ4_NL one the builds ship with: Unsloth measured ~6% lower KLD. Since the table is never in VRAM and only a few rows are read per token, the bigger file costs disk space and nothing else.
+Qwen4 35B-A3B is a Mixture of Experts: 35B parameters in the experts, about 3B active per token, plus a 20.5B per-layer embedding table (PLE) in the second GGUF file. The PLE is a lookup table that reads only a few MB per answer, so it stays in system RAM at almost no cost. It is Unsloth's Q8_0 table rather than the IQ4_NL one the builds ship with: Unsloth measured ~6% lower KLD. Since the table is never in VRAM and only a few rows are read per token, the bigger file costs disk space and nothing else.
 
 The abliterated builds have the refusal behaviour removed, which matters for security work. Heretic v3 took refusals from 206/208 to 2/208 (0/47 with thinking on) with MMLU unchanged (81.58% to 81.51%). It edits 44 dense tensors and leaves the routed experts and the MTP head bit-identical. It replaced SC117's abliteration, which still refused 10% of prompts. Its embedded chat templates were checked for injected commands before use: one "uncensored" Qwen4 upload on Hugging Face hid a shell injection there.
 
-All three GGUFs carry their own chat template, so tool calls parse without pinning one.
+Both GGUFs carry their own chat template, so tool calls parse without pinning one.
 
-Context windows: 128k for `qwen4-35b-a3b`, 96k for the coder, 128k for MiniCPM5. Each client declares the same numbers.
+Context windows: 128k for `qwen4-35b-a3b` and 128k for MiniCPM5. Each client declares the same numbers.
 
 ### Why MiniCPM5 undocked
 
@@ -103,8 +102,9 @@ Inkling 2 Mini (SC117 FIT IQ3_XXS, 11.5 GB) on the iGPU: 15 to 16 tok/s and 157 
 - `--fit` (on by default) moves expert weights to system RAM until the rest fits in VRAM. Pinning tensors with `-ot` switches `--fit` off in this llama.cpp build. The model then overflows VRAM and the GPU resets.
 - The prose model uses 2048-token batches: long prompts copy its CPU-side experts over Thunderbolt once per batch. The coder uses 512-token micro-batches so the MTP context still fits beside it.
 - `--threads 4`: the default picked 2 for the CPU-side experts. 8 is no faster than the 4 P-cores.
+- `qwen4-35b-a3b` passes `--spec-draft-n-ubatch 512` so the MTP draft context uses a smaller physical batch beside compositor buffers on the eGPU and shrinks draft prefill submissions.
 - `llama-serve.sh` passes `--device` for the card named "RX 9060 XT". Vulkan numbers devices in enumeration order, which shifts with the dock. Without `--device` llama.cpp would also split the model onto the iGPU.
-- llama-swap runs one model at a time. Switching between the two Qwen4 builds reloads from the external disk in ~40 s.
+- llama-swap runs one model at a time. Switching models reloads from disk.
 - llama.cpp is overridden to b13590 (nixpkgs is at b12977, where the MTP head never engages). From b13265 the Vulkan backend compiles shaders at runtime with a bundled shaderc that CMake would download. The override pins the four archives from `ggml/src/ggml-vulkan/cmake/shaderc/sources.json` and passes them with `GGML_VULKAN_SHADERC_SOURCE_DIR`, like upstream's `.devops/nix/package.nix`. Bumping the tag means copying the new hashes from that file.
 - b13590 against b13264, same files and flags: the prose model went from 30 to 34 tok/s at 128k (prompt reading 392 to 503), the coder at 96k from 68 to 75 tok/s on code (608 to 720) and MiniCPM5 on the iGPU reads prompts at 313 tok/s instead of 87.
 - llama-server rejects a request bigger than the context instead of truncating it. Every client declares the window so it compacts or trims before hitting it.
@@ -115,40 +115,85 @@ The big models live on the external Thunderbolt NVMe. `llm-reconcile` (`llama-cp
 
 1. eGPU present: open-webui defaults to `qwen4-35b-a3b`, otherwise to MiniCPM5.
 2. External disk present: `/var/lib/llm-models/active` is bind-mounted to `/mnt/external/llm`, otherwise to the small internal fallback store. llama-swap is restarted so its private mount namespace sees the swap.
+3. If `DEFAULT_MODELS` changed and `open-webui.service` is already active, `llm-reconcile` waits up to 60 s for `http://127.0.0.1:8080/health` before running `try-restart`. If `/health` never answers, it skips the restart so a dock hotplug during startup cannot stop an Alembic SQLite migration halfway through.
 
 llama-swap always reads the same path, so its config never changes when the dock comes and goes. New models are downloaded by hand into the store. llama-swap runs as a systemd DynamicUser, so the files only need to be world-readable.
 
 ## open-webui
 
 - No login (`WEBUI_AUTH=False`), telemetry off. The only connection is llama-swap through the OpenAI API, the ollama one is off.
-- `ENABLE_PERSISTENT_CONFIG=False`, so the Nix settings win on every start. Changes made in the admin UI do not survive a restart.
+- `ENABLE_PERSISTENT_CONFIG=False`, so the Nix env vars are re-applied on every restart instead of being copied into the database once on first startup. Changes made in the admin UI do not survive a restart, while chats, uploaded files and user data stay in the database.
 - Chats use native tool calling: the model decides when to search the web, fetch a page or run Python.
   - `search_web` returns title, link and snippet for 8 results.
   - `fetch_url` returns page text capped at 12,000 characters, with a 10 s load timeout so a dead site cannot stall the answer.
   - The code interpreter runs Python as WebAssembly (pyodide) in the browser tab, never on the host.
 - Web search and code interpreter start enabled for every model. All other builtin tool groups are off because their schemas cost about 5.6k tokens per message.
+- Context compaction runs automatically past 72k estimated tokens (or manually with `/compact`), reusing the loaded model so VRAM is not evicted.
+- Every chat gets a default system prompt from `modules/system/services/llama-cpp/system-prompt.txt` through `DEFAULT_INTERFACE_SETTINGS` to avoid common AI writing habits.
 - Documents: embeddings are computed inside open-webui on the CPU with `BAAI/bge-m3`. Hits are reordered by `BAAI/bge-reranker-v2-m3`. Both are multilingual. Running embeddings on the CPU keeps the chat model in VRAM.
+- State lives under `/var/lib/private/open-webui` (symlinked from `/var/lib/open-webui`) and is persisted in `modules/system/impermanence.nix`. That keeps `webui.db`, folders, chats, memories and the cached Hugging Face models across reboots instead of re-migrating from an empty DB on every boot. Because `backups.nix` backs up `/persist`, restic picks it up too (including `hf_home` and `transformers_home` unless excluded).
+- Switching onto a newly persisted `/var/lib/private/open-webui` while `open-webui.service` is already running layers the new `/persist` bind mount over the running process's idmapped `StateDirectory`, which makes ChromaDB fail with error `1032` (`attempt to write a readonly database`). Run `sudo systemctl restart open-webui.service` to rebuild the mount namespace.
+- Browser voice mode uses `getUserMedia()` directly, and open-webui has no microphone picker. In Zen (Firefox), "Remember this decision" only remembers Allow and falls back to the PipeWire default mic. To keep a headset as the global default and use the laptop mic only in open-webui, leave it unchecked and pick the laptop mic in the popup.
 
 ## Web search
 
 `searxng.nix` runs a private SearXNG bound to loopback with the JSON API on, using Google and Yandex. The self-hosted public instance keeps JSON closed. The local one also works away from home. The secret key is generated on first boot into `/var/lib/searx-secret/env`, never in the Nix store.
 
+open-webui queries it directly. The Zed agent reaches it through the `mcp-searxng` MCP server set in `zed.nix`, which has the port written out because standalone home-manager cannot read the NixOS config. Change it there too if the port ever moves, and in Zen's `search.nix`.
+
 ## Editors
 
 | Client | Model | Notes |
 |---|---|---|
-| Zed agent | `qwen4-35b-a3b-coder` | `openai_compatible.llama-cpp` provider. `capabilities.tools = true` on each model, otherwise Zed sends no tools and the agent pastes code into the chat instead of editing files. Zed requires a key, so the wrapper sets `LLAMA_CPP_API_KEY=local` |
-| Zed commit messages | `qwen4-35b-a3b-coder` | native `commit_message_model`, usually already loaded so no swap, unavailable undocked |
-| opencode | any of the three | `limit.context` per model (matching each `--ctx-size`, with 16k output for reasoning), otherwise it overflows and loops re-reading files |
-| aider | `qwen4-35b-a3b-coder` | `openai/` models via `openai-api-base`, context window in `.aider.model.metadata.json`, no auto-commits, no attribution lines |
+| Zed agent | `qwen4-35b-a3b` | `openai_compatible.llama-cpp` provider. `capabilities.tools = true` on each model, otherwise Zed sends no tools and the agent pastes code into the chat instead of editing files. Zed requires a key, so the wrapper sets `LLAMA_CPP_API_KEY=local` |
+| Zed commit messages | `qwen4-35b-a3b` | native `commit_message_model`, usually already loaded so no swap, unavailable undocked |
+| opencode | either of the two | `limit.context` per model (matching each `--ctx-size`, with 16k output for reasoning), otherwise it overflows and loops re-reading files. Compaction leaves 24k tokens free and does not run in the background, since llama-server has one slot. Variants set the thinking effort: `none`, `low`, `high` (same as unset) and `xhigh` on Qwen4, `none` and `thinking` on MiniCPM5. Qwen4 has no `medium` and llama-server rejects it |
+| aider | `qwen4-35b-a3b` | `openai/` models via `openai-api-base`, context window in `.aider.model.metadata.json`, no auto-commits, no attribution lines |
+
+### Voice in opencode
+
+`opencode.nix` enables `@renjfk/opencode-voice` through `programs.opencode.cli` (`cli.json`), alongside `theme = "stylix"`. Because the plugin records on `ctrl+r`, `keybinds.session_rename` is set to `"none"` (`/rename` still works).
+
+Speech-to-text runs locally through `pkgs.whisper-cpp-vulkan` (`whisper-cli`) with `ggml-large-v3-turbo-q5_0.bin` (548 MiB) linked into `~/.local/share/whisper-cpp/`. `pkgs.sox` and `pkgs.pulseaudio` (`pactl`) are on `PATH` so `sox` uses PipeWire's PulseAudio layer and `/stt-mic` can list input devices. Text-to-speech runs locally through `pkgs.piper-tts` (`piper --output_raw`) and `sox`/`play` with `en_US-ryan-high.onnx` (116 MiB) and its `.onnx.json` linked into `~/.local/share/piper-voices/`. All three model files are fetched with `pkgs.fetchurl` and linked through `xdg.dataFile`.
+
+Text normalization points at `http://127.0.0.1:8081/v1` with `model = "qwen4-35b-a3b"` and `reasoningEffort = "none"`. It shares `llama-server`'s single slot. Undocked, `qwen4-35b-a3b` is unavailable, so speech-to-text falls back to raw whisper output and text-to-speech skips speaking.
+
+On first launch, `opencode` downloads the npm package into `~/.cache/opencode/packages/@renjfk/`. Main keybinds: `ctrl+r` starts or stops recording (and opens an editable prompt dialog), `ctrl+x` then `r` submits directly, `ctrl+x` then `s` speaks the last reply, `ctrl+x` then `v` toggles auto-TTS and `escape` stops playback. `opencode-sandbox` links `cli.json` too, but it hides home and `/run`, so voice does not work inside the sandbox.
+
+### Sandboxed opencode
+
+`opencode-sandbox` runs opencode inside [sandbox-runtime](https://github.com/anthropics/sandbox-runtime) (bubblewrap, a filtering proxy and seccomp). It takes the same arguments as `opencode`, and in Zed it is the `opencode-sandbox` agent. Plain `opencode` stays unconfined.
+
+- It can read and write only the folder it starts in. The rest of home, `/mnt`, `/run`, `/tmp` and `/var` are hidden, and `.git/hooks` and `.git/config` are read-only.
+- It reaches llama-swap, the local SearXNG, GitHub and the npm, PyPI, crates.io and Go registries. Other sites are blocked. Add a site to `allowedDomains` in `opencode.nix`.
+- Exported variables such as API keys do not get in. Sessions and logins are separate, in `~/.local/state/opencode-sandbox`, so the cloud accounts of plain `opencode` are not available.
+- Nix builds, Docker and `git push` over SSH do not work inside.
+- While it runs, empty placeholders such as `.bashrc` and `.gitmodules` show up in the project. They go away on exit, or on the next start if it was killed.
+
+### Unattended runs
+
+`opencode-night` (from `opencode.nix`) lets opencode work alone for hours:
+
+```bash
+opencode-night init ~/project                     # writes TASK.md, fill it in
+opencode-night ~/project 45m                      # try it while you are around
+opencode-night --setup "npm ci" ~/project 6h      # install dependencies first
+```
+
+It clones the project and runs opencode on the clone inside bubblewrap. The sandbox sees the clone and the Nix store, with no home folder, keys or network. Its only way out is a socket to llama-swap. `--setup` runs one command with network before the agent starts.
+
+Every round is a fresh session that takes the next unchecked item of `TASK.md`, so a long night does not depend on compaction. It ends when all the items are ticked, after three rounds without a change, at the time limit or after 40 rounds. The machine stays awake meanwhile and memory is capped at 8 GB.
+
+The result is one commit on a `night/<date>` branch in the project. Uncommitted changes and submodules are not part of the clone. Logs, the clone and the final `TASK.md` stay in `~/.local/state/opencode-night`, which has to be cleaned by hand. Starting a game stops llama-swap, so the agent stalls until it is back.
 
 ## Browser
 
 In Zen:
 
 - `@ai <question>` opens open-webui with the question filled in. Press Enter to send it, since open-webui 0.13 has no auto-send parameter.
-- `@g-ai` opens Google AI Studio.
+- `@g-ai` opens Gemini.
 - `@sx` searches the SearXNG instance, which is also the default engine.
+- `@sl` searches the local SearXNG, for when the server is down. It uses the default preferences.
 
 ## Common tasks
 
